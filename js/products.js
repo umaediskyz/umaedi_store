@@ -155,28 +155,25 @@ function handleActionTrigger(action) {
 }
 
 function openVariantModal() {
-    if (!variantOverlay) {
-        console.error("Elemen variant-overlay tidak ditemukan!");
-        return;
-    }
-    
+    if (!variantOverlay) return;
+
     document.getElementById("v-modal-img").src = currentProductData.image;
     document.getElementById("v-modal-price").textContent = formatRp(basePrice);
-    
+
     const container = document.getElementById("variant-selectors-container");
     container.innerHTML = "";
-    selectedVariantsState = {}; 
+    selectedVariantsState = {};
 
     // Render varian dengan harga per opsi
     if (currentProductData.variants && currentProductData.variants.length > 0) {
         currentProductData.variants.forEach(variantGroup => {
             let optionsHtml = variantGroup.options.map(opt => {
-                // Mendukung format lama (string) atau baru (objek {label, price})
                 const label = typeof opt === 'string' ? opt : (opt.label || opt);
-                const priceAdd = typeof opt === 'object' ? (opt.price || 0) : 0;
-                return `<button class="variant-chip" data-group="${variantGroup.name}" data-value="${label}" data-price="${priceAdd}">${label} (+${formatRp(priceAdd)})</button>`;
+                const price = typeof opt === 'object' ? (opt.price || 0) : 0;
+                const priceText = price > 0 ? formatRp(price) : 'Harga dasar';
+                return `<button class="variant-chip" data-group="${variantGroup.name}" data-value="${label}" data-price="${price}">${label} (${priceText})</button>`;
             }).join("");
-            
+
             container.innerHTML += `
                 <div style="margin-bottom: 20px;">
                     <div class="variant-group-title">${variantGroup.name}</div>
@@ -212,7 +209,7 @@ document.addEventListener("click", (e) => {
         const groupName = e.target.getAttribute("data-group");
         const value = e.target.getAttribute("data-value");
         const price = Number(e.target.getAttribute("data-price")) || 0;
-        
+
         document.querySelectorAll(`.variant-chip[data-group="${groupName}"]`).forEach(el => el.classList.remove("selected"));
         e.target.classList.add("selected");
         selectedVariantsState[groupName] = { label: value, price: price };
@@ -221,12 +218,22 @@ document.addEventListener("click", (e) => {
 });
 
 function updateVariantPrice() {
-    let total = basePrice;
+    // Jika ada varian yang dipilih dengan harga > 0, gunakan harga varian tersebut
+    // Jika semua varian yang dipilih tidak memiliki harga (0), gunakan harga dasar
+    let finalPrice = basePrice;
+    let hasVariantPrice = false;
     Object.values(selectedVariantsState).forEach(variant => {
-        total += variant.price;
+        if (variant.price > 0) {
+            finalPrice = variant.price;
+            hasVariantPrice = true;
+        }
     });
+    // Jika ada varian dengan harga, gunakan harga varian terakhir yang dipilih
+    // (bisa lebih kompleks jika ada banyak varian, tapi kita ambil yang terakhir dipilih)
+    // Untuk sederhana: jika ada varian yang punya harga, kita pakai harga varian tersebut.
+    // Jika tidak ada, tetap basePrice.
     const priceEl = document.getElementById("v-modal-price");
-    if (priceEl) priceEl.textContent = formatRp(total);
+    if (priceEl) priceEl.textContent = formatRp(finalPrice);
 }
 
 // Tombol konfirmasi varian
@@ -288,10 +295,14 @@ async function executeCartAction() {
     btn.disabled = true;
 
     try {
-        // Hitung total harga dengan varian
-        let totalPrice = basePrice;
+        // Hitung total harga final
+        let finalPrice = basePrice;
+        let hasVariantPrice = false;
         Object.values(selectedVariantsState).forEach(variant => {
-            totalPrice += variant.price;
+            if (variant.price > 0) {
+                finalPrice = variant.price;
+                hasVariantPrice = true;
+            }
         });
 
         // Ambil jawaban custom form
@@ -317,7 +328,7 @@ async function executeCartAction() {
         const cartItem = {
             productId: currentProductId,
             name: currentProductData.name,
-            price: totalPrice,
+            price: finalPrice, // Harga final
             image: currentProductData.image || '',
             quantity: 1,
             selectedVariants: selectedVariantsState,
@@ -332,7 +343,7 @@ async function executeCartAction() {
         }
 
         closeVariantModal();
-        
+
         if (intendedAction === "buy") {
             window.location.href = "checkout.html";
         } else {

@@ -180,7 +180,7 @@ function setupSearch() {
 }
 
 // =====================================
-// VARIANT BUILDER dengan HARGA
+// VARIANT BUILDER dengan HARGA FINAL
 // =====================================
 function createVariantGroup(container, data = { name: '', options: [] }) {
     const groupId = 'vg_' + Date.now() + Math.floor(Math.random() * 100);
@@ -194,7 +194,7 @@ function createVariantGroup(container, data = { name: '', options: [] }) {
             <div class="builder-options-list" id="opts_${groupId}"></div>
             <div style="display:flex; gap:5px; margin-top:5px;">
                 <input type="text" id="in_${groupId}" placeholder="Nama opsi (Contoh: Hitam)" style="margin:0; flex:1;">
-                <input type="number" id="price_${groupId}" placeholder="Harga tambahan (Rp)" style="margin:0; width:120px;" min="0">
+                <input type="number" id="price_${groupId}" placeholder="Harga final (Rp)" style="margin:0; width:130px;" min="0">
                 <button type="button" class="btn-sm btn-outline btn-add-opt" data-target="${groupId}">+ Tambah Opsi</button>
             </div>
         </div>
@@ -209,7 +209,7 @@ function addOptionBadge(container, value) {
     if (!value.label) return;
     const span = document.createElement("div");
     span.className = "builder-opt-chip";
-    span.innerHTML = `${value.label} (${formatRp(value.price)}) <span onclick="this.parentElement.remove()">✕</span>`;
+    span.innerHTML = `${value.label} (${value.price > 0 ? formatRp(value.price) : 'Harga dasar'}) <span onclick="this.parentElement.remove()">✕</span>`;
     span.dataset.label = value.label;
     span.dataset.price = value.price;
     container.appendChild(span);
