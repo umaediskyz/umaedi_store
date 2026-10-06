@@ -3,60 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keranjang - UmaDigi Store</title>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <title>Keranjang Saya — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/forms.css">
     <link rel="stylesheet" href="../css/cart.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-actions">
-            <button class="icon-btn" onclick="window.history.back()">🔙</button>
+    <header class="top-header">
+        <div class="header-left">
+            <button class="btn-icon" onclick="history.back()">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <h1 class="header-title">Keranjang Saya (<span id="cart-item-count">0</span>)</h1>
         </div>
-        <div class="nav-brand" style="font-size: 1.1rem;">Keranjang Belanja</div>
-        <div class="nav-actions"></div>
+        <div class="header-right">
+            <a href="chat.html" class="btn-icon">
+                <span class="material-symbols-outlined">chat</span>
+                <span class="cart-badge-count chat-badge-count" style="display:none;"></span>
+            </a>
+        </div>
     </header>
 
-    <main class="cart-container">
-        <div id="cart-items">
-            <p style="text-align: center; color: var(--muted); padding: 40px;">Memuat keranjang...</p>
+    <main class="page-content pb-100">
+        <div id="cart-items" class="cart-items-container">
+            <!-- Filled by cart.js -->
         </div>
     </main>
 
-    <!-- Ringkasan Bawah Tetap (Sticky) -->
-    <div id="cart-summary-box" class="cart-summary">
-        <div class="cart-summary-inner">
-            <div>
-                <div class="summary-label">Total Belanja</div>
-                <div id="summary-total" class="summary-total">Rp 0</div>
+    <!-- Sticky Shopee Bottom Checkout Bar -->
+    <div class="cart-summary" id="cart-summary">
+        <div class="summary-left">
+            <label class="checkbox-container">
+                <input type="checkbox" id="select-all" checked>
+                <span>Semua</span>
+            </label>
+            <div class="total-info">
+                <span class="total-label">Total Pembayaran</span>
+                <span class="total-price" id="cart-total-price">Rp0</span>
             </div>
-            <button id="btn-checkout" class="btn-checkout-summary">Checkout</button>
         </div>
+        <button id="checkout-btn" class="btn btn-primary" disabled>Checkout (0)</button>
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
         <a href="home.html" class="nav-item">
-            <span class="material-symbols-outlined">home</span><span>Home</span>
+            <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">explore</span><span>Explore</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
         </a>
         <a href="orders.html" class="nav-item">
-            <span class="material-symbols-outlined">local_shipping</span><span>Orders</span>
+            <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
         <a href="cart.html" class="nav-item active">
-            <div style="position: relative;">
-                <span class="material-symbols-outlined">shopping_cart</span>
-                <span class="cart-badge-count">0</span>
-            </div>
-            <span>Keranjang</span>
+            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Profile</span>
+            <span class="material-symbols-outlined">person</span><span>Saya</span>
         </a>
     </nav>
 

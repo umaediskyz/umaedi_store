@@ -3,78 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pencarian - UmaDigi Store V2</title>
+    <title>Pencarian Produk — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/cards.css">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/home.css">
     <style>
-        .search-bar-container { padding: 15px 20px; background: var(--surface); display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; }
-        .search-input { flex: 1; padding: 10px 15px; border: 1px solid var(--border); border-radius: 20px; font-family: inherit; font-size: 0.95rem; outline: none; }
-        .search-input:focus { border-color: var(--primary); }
+        .search-header-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--header-height);
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            z-index: 200;
+        }
+        .search-box-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #FFFFFF;
+            border-radius: 4px;
+            padding: 0 10px;
+            height: 38px;
+        }
+        .search-box-wrap input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px;
+            font-size: 0.88rem;
+            outline: none;
+            color: var(--text);
+        }
+        .recent-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--divider);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .recent-item:last-child { border-bottom: none; }
     </style>
 </head>
 <body>
-    <div class="search-bar-container">
-        <button class="icon-btn" onclick="window.history.back()">🔙</button>
-        <input type="text" id="search-input" class="search-input" placeholder="Cari nama produk digital..." autofocus>
-    </div>
+    <header class="search-header-bar">
+        <button class="btn-icon" onclick="history.back()" style="color:#FFFFFF;">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div class="search-box-wrap">
+            <span class="material-symbols-outlined" style="color: var(--primary); font-size: 20px;">search</span>
+            <input type="text" id="search-input" placeholder="Cari produk di UmaDigi Store..." autofocus autocomplete="off">
+            <button class="btn-icon" id="clear-search" style="display: none; width: 28px; height: 28px; color:#888;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+            </button>
+        </div>
+    </header>
 
-    <main style="padding: 20px; max-width: 1200px; margin: 0 auto;">
-        <div class="product-grid" id="search-results-grid">
-            <p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">Ketik kata kunci untuk mulai mencari produk.</p>
+    <main class="page-content">
+        <div id="recent-searches-section">
+            <div class="recent-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h3 style="font-size: 0.85rem; font-weight: 700; color:var(--text);">Pencarian Terakhir</h3>
+                    <button id="clear-history" style="border:none; background:none; font-size:0.78rem; color:var(--primary); font-weight:600;">Hapus</button>
+                </div>
+                <div id="recent-list"></div>
+            </div>
+
+            <div class="recent-card">
+                <h3 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color:var(--primary);">🔥 Produk Terpopuler</h3>
+                <div class="product-grid" id="popular-products"></div>
+            </div>
+        </div>
+
+        <div id="search-results-section" style="display: none;">
+            <p id="search-count-info" style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;"></p>
+            <div class="product-grid" id="search-results"></div>
         </div>
     </main>
 
     <script type="module" src="../js/app.js"></script>
     <script type="module">
-        import { db } from "../js/firebase-config.js";
-        import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { db, ensureGuestOrUserSession } from "../js/firebase-config.js";
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { formatRp, sanitize, showSkeleton, debounce, DEFAULT_PRODUCT_IMG } from "../js/utils.js";
 
-        const input = document.getElementById("search-input");
-        const grid = document.getElementById("search-results-grid");
-        let cachedProducts = [];
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search');
+        const recentSection = document.getElementById('recent-searches-section');
+        const resultsSection = document.getElementById('search-results-section');
+        const searchResults = document.getElementById('search-results');
+        const searchCountInfo = document.getElementById('search-count-info');
+        const recentList = document.getElementById('recent-list');
+        const popularProducts = document.getElementById('popular-products');
 
-        // Ambil data produk sekali untuk pencarian cepat di sisi client
-        async function loadCache() {
-            const snap = await getDocs(query(collection(db, "products"), where("isActive", "==", true)));
-            cachedProducts = [];
-            snap.forEach(d => cachedProducts.push({ id: d.id, ...d.data() }));
+        let allProducts = [];
+
+        async function loadProducts() {
+            try {
+                showSkeleton(popularProducts, 4, 'card');
+                await ensureGuestOrUserSession();
+                const snapshot = await getDocs(collection(db, "products"));
+                allProducts = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (data.isActive !== false) {
+                        allProducts.push({ id: docSnap.id, ...data });
+                    }
+                });
+                const popular = [...allProducts].sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0)).slice(0, 6);
+                renderProducts(popular, popularProducts);
+            } catch (error) {
+                console.error("Error loading products:", error);
+            }
         }
-        loadCache();
+        loadProducts();
 
-        input.addEventListener("input", (e) => {
-            const keyword = e.target.value.toLowerCase().trim();
-            if (!keyword) {
-                grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">Ketik kata kunci untuk mulai mencari produk.</p>`;
+        function renderProducts(products, container) {
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <span class="material-symbols-outlined">search_off</span>
+                        <h3>Produk Tidak Ditemukan</h3>
+                        <p>Coba gunakan kata kunci lain.</p>
+                    </div>`;
                 return;
             }
+            window.handleSearchBuy = function (e, productId) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (typeof window.requireAuth === 'function') {
+                    window.requireAuth(() => {
+                        window.location.href = `product-detail.html?id=${productId}&buy=1`;
+                    });
+                    return;
+                }
+                window.location.href = `product-detail.html?id=${productId}&buy=1`;
+            };
 
-            const results = cachedProducts.filter(p => p.name.toLowerCase().includes(keyword) || (p.categoryName && p.categoryName.toLowerCase().includes(keyword)));
+            container.innerHTML = products.map(product => {
+                const seed = product.id.charCodeAt(0) || 5;
+                const rating = product.rating || (4.7 + (seed % 3) * 0.1).toFixed(1);
+                const sold = product.soldCount ?? ((seed * 13) % 180 + 15);
+                return `
+                <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                    <div class="product-img-wrapper">
+                        <span class="shopee-star-badge">Star+</span>
+                        <img src="${product.image || DEFAULT_PRODUCT_IMG}" alt="${sanitize(product.name)}" class="product-img" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
+                        <span class="category-badge">${sanitize(product.categoryName || 'Digital')}</span>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title"><span class="inline-star-tag">Star+</span>${sanitize(product.name)}</h3>
+                            <div class="product-tags-row">
+                                <span class="shopee-tag-free">Proses Instan</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-bottom-row" style="align-items:center;">
+                                <div class="product-price">${formatRp(product.price)}</div>
+                                <button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="window.handleSearchBuy(event, '${product.id}')">Beli</button>
+                            </div>
+                            <div class="product-stats">
+                                <span class="rating"><span class="material-symbols-outlined">star</span> ${rating}</span>
+                                <span class="sold">${sold} Terjual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
 
-            if (results.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">Produk "${keyword}" tidak ditemukan.</p>`;
+        const handleSearch = debounce((term) => {
+            if (!term) {
+                recentSection.style.display = 'block';
+                resultsSection.style.display = 'none';
+                clearBtn.style.display = 'none';
                 return;
             }
+            clearBtn.style.display = 'inline-flex';
+            recentSection.style.display = 'none';
+            resultsSection.style.display = 'block';
 
-            grid.innerHTML = "";
-            results.forEach(data => {
-                const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(data.price);
-                grid.insertAdjacentHTML('beforeend', `
-                    <a href="product-detail.html?id=${data.id}" class="product-card">
-                        <div class="product-image-container">
-                            <img src="${data.image || 'https://via.placeholder.com/300'}" alt="${data.name}" class="product-image" loading="lazy">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">${data.categoryName || 'Digital'}</span>
-                            <h3 class="product-title">${data.name}</h3>
-                            <span class="product-price">${formattedPrice}</span>
-                        </div>
-                    </a>
-                `);
-            });
+            const lowerTerm = term.toLowerCase();
+            const results = allProducts.filter(p =>
+                (p.name && p.name.toLowerCase().includes(lowerTerm)) ||
+                (p.categoryName && p.categoryName.toLowerCase().includes(lowerTerm)) ||
+                (p.description && p.description.toLowerCase().includes(lowerTerm))
+            );
+            searchCountInfo.textContent = `Menampilkan ${results.length} hasil untuk "${term}"`;
+            renderProducts(results, searchResults);
+            saveSearch(term);
+        }, 200);
+
+        searchInput.addEventListener('input', (e) => handleSearch(e.target.value.trim()));
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            handleSearch('');
+            searchInput.focus();
         });
+
+        function loadRecentSearches() {
+            const searches = JSON.parse(localStorage.getItem('umaRecentSearches') || '[]');
+            if (searches.length === 0) {
+                recentList.innerHTML = '<div style="color: var(--text-muted); font-size: 0.8rem; padding: 6px 0;">Belum ada riwayat pencarian</div>';
+                return;
+            }
+            recentList.innerHTML = searches.map(s => `
+                <div class="recent-item" data-term="${sanitize(s)}">
+                    <span class="material-symbols-outlined" style="font-size: 18px; color: var(--text-muted);">history</span>
+                    <span>${sanitize(s)}</span>
+                </div>
+            `).join('');
+
+            recentList.querySelectorAll('.recent-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    searchInput.value = el.dataset.term;
+                    handleSearch(el.dataset.term);
+                });
+            });
+        }
+
+        function saveSearch(term) {
+            if (term.length < 2) return;
+            let searches = JSON.parse(localStorage.getItem('umaRecentSearches') || '[]');
+            searches = searches.filter(s => s.toLowerCase() !== term.toLowerCase());
+            searches.unshift(term);
+            if (searches.length > 6) searches.pop();
+            localStorage.setItem('umaRecentSearches', JSON.stringify(searches));
+            loadRecentSearches();
+        }
+
+        document.getElementById('clear-history').addEventListener('click', () => {
+            localStorage.removeItem('umaRecentSearches');
+            loadRecentSearches();
+        });
+
+        loadRecentSearches();
     </script>
 </body>
 </html>

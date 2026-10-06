@@ -1,0 +1,346 @@
+/* =====================================================
+   UmaDigi Store — Shopee Home & Explore Styles
+   ===================================================== */
+
+/* Banner Carousel */
+.banner-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #DBEAFE;
+    aspect-ratio: 21 / 9;
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+    .banner-wrapper { aspect-ratio: 16 / 7.5; }
+}
+
+.banner-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 14px;
+    color: #FFFFFF;
+}
+
+.banner-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.banner-dots {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    display: flex;
+    gap: 5px;
+    z-index: 5;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.dot.active {
+    width: 18px;
+    border-radius: 99px;
+    background: var(--primary);
+    border: 1px solid #FFFFFF;
+}
+
+/* Shopee Info / Wallet Strip */
+.shopee-wallet-bar {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--border);
+}
+
+.wallet-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border-right: 1px solid var(--divider);
+}
+.wallet-item:last-child { border-right: none; }
+
+.wallet-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+.wallet-icon.orange { background: #EFF6FF; color: var(--primary); }
+.wallet-icon.teal { background: #E6F9F6; color: var(--secondary); }
+.wallet-icon.gold { background: #FFF8E1; color: #F59E0B; }
+.wallet-icon.blue { background: #EBF5FF; color: #2563EB; }
+
+.wallet-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+.wallet-sub {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    line-height: 1.1;
+}
+
+/* Shopee Category Box & Chips */
+.category-section-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-xs);
+}
+
+.category-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.category-section-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Shopee Flash Sale Section */
+.flash-sale-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-xs);
+}
+
+.flash-sale-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.flash-sale-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flash-sale-title {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--primary);
+    font-style: italic;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.flash-sale-title .material-symbols-outlined {
+    font-size: 20px;
+    font-variation-settings: 'FILL' 1;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+.timer-box {
+    background: #222222;
+    color: #FFFFFF;
+    padding: 2px 5px;
+    border-radius: 3px;
+    min-width: 22px;
+    text-align: center;
+}
+
+.flash-sale-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+.flash-sale-scroll::-webkit-scrollbar { display: none; }
+
+.fs-item {
+    min-width: 128px;
+    max-width: 128px;
+    background: #FFFFFF;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.fs-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+.fs-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #F8F8F8;
+}
+.fs-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.fs-discount-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #FFE97A;
+    color: var(--primary);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 0 0 0 4px;
+}
+.fs-info {
+    padding: 8px 6px;
+    text-align: center;
+}
+.fs-price {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+.fs-progress {
+    position: relative;
+    height: 14px;
+    background: #93C5FD;
+    border-radius: 99px;
+    overflow: hidden;
+}
+.fs-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #1E40AF, #2563EB, #3B82F6);
+    border-radius: 99px;
+}
+.fs-progress-text {
+    position: absolute;
+    inset: 0;
+    font-size: 0.58rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Shopee Sticky Rekomendasi Header */
+.rekomendasi-sticky-bar {
+    position: sticky;
+    top: var(--header-height);
+    background: #FFFFFF;
+    z-index: 90;
+    padding: 10px 12px 6px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--primary);
+    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+    box-shadow: var(--shadow-xs);
+}
+.rekomendasi-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Explore Sort Select */
+.sort-select {
+    padding: 6px 10px;
+    border-radius: var(--radius-xs);
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    outline: none;
+}
+
+/* Floating Chat Button (Shopee Live Chat Bubble) */
+.fab-chat {
+    position: fixed;
+    bottom: calc(var(--bottom-nav-height) + 16px);
+    right: 14px;
+    background: var(--primary);
+    color: #FFFFFF;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    z-index: 150;
+    transition: var(--transition);
+}
+.fab-chat:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+.fab-chat .material-symbols-outlined {
+    font-size: 20px;
+}

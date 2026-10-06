@@ -1,110 +1,216 @@
-import { auth, db } from "./firebase-config.js";
+import { auth, db, isRealUser } from "./firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import {
+    formatRp,
+    formatDate,
+    sanitize,
+    showToast,
+    showSkeleton,
+    getStatusBadge,
+    formatVariantsText,
+    normalizeCustomFormsData,
+    DEFAULT_PRODUCT_IMG
+} from "./utils.js";
 
-const ordersList = document.getElementById("orders-list");
+const ordersListContainer = document.getElementById('orders-list');
+const statusTabs = document.querySelectorAll('.tab-btn');
+const orderModal = document.getElementById('user-order-modal');
+const orderModalBody = document.getElementById('user-order-modal-body');
 
-// Format Rupiah & Tanggal
-const formatRp = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
-const formatDate = (timestamp) => {
-    if (!timestamp) return "Menunggu waktu sistem...";
-    const date = timestamp.toDate();
-    return new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
-};
+let ordersData = [];
+let currentFilter = 'all';
 
-// Pengaturan Badge Status
-const getStatusBadge = (status) => {
-    const badges = {
-        'pending': '<span class="badge badge-pending">Pending</span>',
-        'paid': '<span class="badge badge-paid">Telah Dibayar</span>',
-        'processing': '<span class="badge badge-processing">Diproses</span>',
-        'completed': '<span class="badge badge-completed">Selesai</span>',
-        'cancelled': '<span class="badge badge-cancelled">Dibatalkan</span>'
-    };
-    return badges[status] || `<span class="badge">${status}</span>`;
-};
+// Check URL query parameter ?status=...
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('status')) {
+    currentFilter = urlParams.get('status');
+    statusTabs.forEach(t => {
+        t.classList.toggle('active', t.dataset.status === currentFilter);
+    });
+}
 
-// Autentikasi Pengguna
 onAuthStateChanged(auth, (user) => {
-    if (user) {
+    if (isRealUser(user)) {
         loadOrdersRealtime(user.uid);
     } else {
-        window.location.href = "login.html";
+        ordersData = [];
+        if (ordersListContainer) {
+            ordersListContainer.innerHTML = `
+                <div class="empty-state">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <h3>Pesanan Saya</h3>
+                    <p>Silakan masuk ke akun Anda untuk melihat riwayat dan status pesanan.</p>
+                    <button type="button" class="btn btn-primary" onclick="window.openAuthModal('login')">Masuk / Daftar Akun</button>
+                </div>
+            `;
+        }
+        window.openAuthModal?.('login');
     }
 });
 
 function loadOrdersRealtime(uid) {
-    // Hanya ambil pesanan milik user yang sedang login
-    const q = query(collection(db, "orders"), where("userId", "==", uid));
-    
-    onSnapshot(q, (snapshot) => {
-        if (snapshot.empty) {
-            ordersList.innerHTML = `
-                <div style="text-align: center; padding: 60px 0;">
-                    <div style="font-size: 3rem; margin-bottom: 15px;">📦</div>
-                    <h3 style="color: var(--text); margin-bottom: 10px;">Belum ada pesanan</h3>
-                    <p style="color: var(--muted); margin-bottom: 20px;">Kamu belum pernah melakukan transaksi.</p>
-                    <a href="home.html" style="padding: 10px 20px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px;">Mulai Belanja</a>
-                </div>`;
-            return;
-        }
+    showSkeleton(ordersListContainer, 3, 'list');
 
-        // Ambil data dan urutkan secara manual agar pesanan terbaru ada di paling atas
-        // (Dilakukan secara manual untuk menghindari error index Firestore di awal)
-        let ordersData = [];
+    // Query without orderBy to avoid Firestore composite index error, then sort client-side
+    const q = query(collection(db, 'orders'), where('userId', '==', uid));
+
+    onSnapshot(q, (snapshot) => {
+        ordersData = [];
         snapshot.forEach((docSnap) => {
             ordersData.push({ id: docSnap.id, ...docSnap.data() });
         });
-        
-        ordersData.sort((a, b) => {
-            const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
-            const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
-            return timeB - timeA; 
-        });
+        // Sort newest first
+        ordersData.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        renderOrders();
+    }, (error) => {
+        console.error("Error loading orders:", error);
+        showToast('Gagal memuat daftar pesanan', 'error');
+        ordersListContainer.innerHTML = '<div class="empty-state"><p>Gagal memuat pesanan.</p></div>';
+    });
+}
 
-        // Render HTML
-        ordersList.innerHTML = "";
-        
-        ordersData.forEach(order => {
-            // Render barang yang dibeli di dalam satu order
-            let itemsHTML = '';
-            order.items.forEach(item => {
-                itemsHTML += `
-                    <div class="order-item">
-                        <img src="${item.image || 'https://via.placeholder.com/60?text=IMG'}" alt="${item.name}" class="order-item-img">
-                        <div class="order-item-info">
-                            <div class="order-item-title">${item.name}</div>
-                            <div class="order-item-price">${item.quantity} x ${formatRp(item.price)}</div>
-                        </div>
-                    </div>
-                `;
-            });
+function renderOrders() {
+    ordersListContainer.innerHTML = '';
 
-            // Template Kartu Pesanan Keseluruhan
-            const orderHTML = `
-                <div class="order-card">
-                    <div class="order-header">
-                        <div>
-                            <div class="order-id">ID: #${order.id.substring(0, 8).toUpperCase()}</div>
-                            <div class="order-date">${formatDate(order.createdAt)}</div>
+    const filteredOrders = currentFilter === 'all'
+        ? ordersData
+        : ordersData.filter(order => order.orderStatus === currentFilter);
+
+    if (filteredOrders.length === 0) {
+        ordersListContainer.innerHTML = `
+            <div class="empty-state">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <h3>Belum Ada Pesanan</h3>
+                <p>Pesanan kamu pada kategori ini masih kosong.</p>
+                <a href="explore.html" class="btn btn-primary btn-sm">Belanja Sekarang</a>
+            </div>
+        `;
+        return;
+    }
+
+    filteredOrders.forEach(order => {
+        const orderEl = document.createElement('div');
+        orderEl.className = 'order-card';
+
+        const shortId = order.id.substring(0, 8).toUpperCase();
+        const dateStr = formatDate(order.createdAt);
+        const badgeHtml = getStatusBadge(order.orderStatus);
+        const items = Array.isArray(order.items) ? order.items : [];
+        const firstProductId = items[0]?.productId || '';
+
+        const itemsHtml = items.map(item => {
+            const variantsStr = formatVariantsText(item.selectedVariants);
+            const formsArr = normalizeCustomFormsData(item.customForms);
+            return `
+                <div class="order-item-row">
+                    <img src="${item.image || DEFAULT_PRODUCT_IMG}" alt="${sanitize(item.name)}" class="order-item-thumb" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
+                    <div class="order-item-info">
+                        <div class="order-item-name">${sanitize(item.name)}</div>
+                        ${variantsStr ? `<div class="order-item-meta">Varian: ${sanitize(variantsStr)}</div>` : ''}
+                        ${formsArr.length > 0 ? `<div class="order-item-meta">${formsArr.map(f => `${sanitize(f.label)}: ${sanitize(f.value)}`).join(' · ')}</div>` : ''}
+                        <div class="order-item-qty-row">
+                            <span>x${item.quantity || 1}</span>
+                            <strong style="color:var(--text);">${formatRp(item.price)}</strong>
                         </div>
-                        <div>${getStatusBadge(order.orderStatus)}</div>
-                    </div>
-                    
-                    <div class="order-items-container">
-                        ${itemsHTML}
-                    </div>
-                    
-                    <div class="order-footer">
-                        <span class="order-total-label">Total Belanja</span>
-                        <span class="order-total-value">${formatRp(order.total)}</span>
                     </div>
                 </div>
             `;
-            ordersList.insertAdjacentHTML('beforeend', orderHTML);
-        });
-    }, (error) => {
-        console.error("Error memuat pesanan:", error);
-        ordersList.innerHTML = `<p style="text-align:center; color:var(--danger); padding: 40px;">Terjadi kesalahan saat memuat pesanan.</p>`;
+        }).join('');
+
+        orderEl.innerHTML = `
+            <div class="order-card-header">
+                <div class="order-store-info">
+                    <img src="../assets/img/logo.png" alt="UmaDigi" style="width:20px;height:20px;border-radius:4px;">
+                    <span class="inline-star-tag" style="background:var(--primary);color:#fff;font-size:0.62rem;padding:1px 5px;border-radius:2px;">Star+</span>
+                    <span>UmaDigi Official Store</span>
+                    <span style="color:var(--text-muted); font-weight:400;">#${shortId}</span>
+                </div>
+                <div>${badgeHtml}</div>
+            </div>
+            <div class="order-items-container">
+                ${itemsHtml}
+            </div>
+            <div class="order-card-footer">
+                <div class="order-total-row">
+                    <span class="order-date-text">${dateStr} · ${sanitize(order.paymentMethod || 'Transfer')}</span>
+                    <div>
+                        <span style="font-size:0.78rem; color:var(--text-secondary);">Total Pesanan: </span>
+                        <span class="order-total-price">${formatRp(order.total)}</span>
+                    </div>
+                </div>
+                <div class="order-actions-row">
+                    <button type="button" class="btn btn-ghost btn-sm btn-detail" data-id="${order.id}">Rincian</button>
+                    <a href="chat.html" class="btn btn-outline btn-sm">Hubungi Admin</a>
+                    ${firstProductId ? `<a href="product-detail.html?id=${firstProductId}" class="btn btn-primary btn-sm">Beli Lagi</a>` : ''}
+                </div>
+            </div>
+        `;
+
+        orderEl.querySelector('.btn-detail').addEventListener('click', () => openOrderDetailModal(order));
+        ordersListContainer.appendChild(orderEl);
     });
 }
+
+function openOrderDetailModal(order) {
+    if (!orderModal || !orderModalBody) return;
+    const shortId = order.id.substring(0, 8).toUpperCase();
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    orderModalBody.innerHTML = `
+        <div style="background:#EFF6FF; border:1px solid #DBEAFE; padding:10px 12px; border-radius:6px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong>No. Pesanan: #${shortId}</strong>
+                ${getStatusBadge(order.orderStatus)}
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">Waktu Pemesanan: ${formatDate(order.createdAt)}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">Metode Pembayaran: <strong>${sanitize(order.paymentMethod || '-')}</strong></div>
+            ${order.notes ? `<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Catatan: "${sanitize(order.notes)}"</div>` : ''}
+        </div>
+
+        <h4 style="font-size:0.84rem; margin-bottom:8px;">Produk Dipesan</h4>
+        <div style="border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:12px;">
+            ${items.map(i => {
+                const vStr = formatVariantsText(i.selectedVariants);
+                const fArr = normalizeCustomFormsData(i.customForms);
+                return `
+                <div style="display:flex; gap:10px; padding:6px 0; border-bottom:1px solid var(--divider);">
+                    <img src="${i.image || DEFAULT_PRODUCT_IMG}" style="width:48px;height:48px;border-radius:4px;object-fit:cover;" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">${sanitize(i.name)}</div>
+                        ${vStr ? `<div style="font-size:0.74rem; color:var(--text-secondary);">Varian: ${sanitize(vStr)}</div>` : ''}
+                        ${fArr.length ? `<div style="font-size:0.74rem; color:var(--text-muted);">${fArr.map(f => `${sanitize(f.label)}: ${sanitize(f.value)}`).join(' · ')}</div>` : ''}
+                        <div style="font-size:0.78rem; color:var(--primary); font-weight:700;">${i.quantity} x ${formatRp(i.price)}</div>
+                    </div>
+                </div>`;
+            }).join('')}
+            <div style="display:flex; justify-content:space-between; padding-top:8px; font-weight:800; font-size:0.95rem;">
+                <span>Total Pembayaran</span>
+                <span style="color:var(--primary);">${formatRp(order.total)}</span>
+            </div>
+        </div>
+
+        ${order.paymentProof ? `
+            <h4 style="font-size:0.84rem; margin-bottom:6px;">Bukti Pembayaran</h4>
+            <img src="${order.paymentProof}" alt="Bukti Bayar" style="max-height:220px; border-radius:6px; border:1px solid var(--border); margin:0 auto;">
+        ` : ''}
+    `;
+
+    orderModal.classList.add('show');
+}
+
+document.getElementById('close-user-order-modal')?.addEventListener('click', () => {
+    orderModal?.classList.remove('show');
+});
+orderModal?.addEventListener('click', (e) => {
+    if (e.target === orderModal) orderModal.classList.remove('show');
+});
+
+statusTabs.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+        statusTabs.forEach(t => t.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        currentFilter = e.currentTarget.dataset.status;
+        renderOrders();
+    });
+});

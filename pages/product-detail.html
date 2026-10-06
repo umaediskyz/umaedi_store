@@ -3,48 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Produk - UmaDigi Store</title>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <title>Detail Produk — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/product-detail.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-actions">
-            <button class="icon-btn" onclick="window.history.back()">🔙</button>
+    <header class="top-header">
+        <div class="header-left">
+            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <h1 class="header-title">Detail Produk</h1>
         </div>
-        <div class="nav-brand" style="font-size: 1rem;">Detail Produk</div>
-        <div class="nav-actions">
-            <a href="cart.html" class="icon-btn" style="position: relative; text-decoration: none; color: inherit;">
+        <div class="header-right">
+            <a href="search.html" class="btn-icon" aria-label="Cari">
+                <span class="material-symbols-outlined">search</span>
+            </a>
+            <a href="cart.html" class="btn-icon" aria-label="Keranjang">
                 <span class="material-symbols-outlined">shopping_cart</span>
-                <span class="cart-badge-count">0</span>
+                <span class="cart-badge-count" id="detail-cart-badge"></span>
             </a>
         </div>
     </header>
 
-    <main class="detail-container" id="product-detail-container">
-        <div style="padding: 40px; text-align: center; color: var(--muted);">Memuat informasi produk...</div>
+    <main class="page-content-no-nav" id="product-detail-container">
+        <!-- Injected by products.js -->
     </main>
 
-    <!-- VARIANT OVERLAY MODAL -->
-    <div class="variant-overlay" id="variant-overlay">
-        <div class="variant-modal">
-            <div class="variant-header">
-                <div class="variant-product-info">
-                    <img id="v-modal-img" src="" alt="Produk">
-                    <div>
-                        <div id="v-modal-price" class="variant-price">Rp 0</div>
-                        <div id="v-modal-stock" class="variant-stock">Pilih opsi varian</div>
+    <!-- Shopee Variant & Custom Form Bottom Sheet Modal -->
+    <div id="variant-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header" style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:12px; border-bottom:1px solid var(--divider);">
+                <div class="variant-img-price">
+                    <img id="v-modal-img" src="" alt="Thumbnail">
+                    <div class="v-modal-info">
+                        <span id="v-modal-price" class="v-price">Rp0</span>
+                        <p id="v-modal-selected-label" class="v-stock-info">Stok Tersedia · Pengiriman Instan</p>
                     </div>
                 </div>
-                <button class="variant-close" id="btn-close-variant">✕</button>
+                <button type="button" class="btn-icon" id="btn-close-variant">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
             </div>
-            
-            <div id="variant-selectors-container"></div>
 
-            <button class="variant-confirm-btn" id="btn-confirm-variant">Lanjutkan</button>
+            <div class="modal-body" id="variant-selectors-container">
+                <!-- Variant groups & Custom forms injected here -->
+            </div>
+
+            <div class="v-qty-row">
+                <span>Jumlah</span>
+                <div class="qty-control">
+                    <button type="button" class="btn-qty" id="v-qty-minus"><span class="material-symbols-outlined">remove</span></button>
+                    <span class="qty-value" id="v-qty-val">1</span>
+                    <button type="button" class="btn-qty" id="v-qty-plus"><span class="material-symbols-outlined">add</span></button>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding-top:8px;">
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-confirm-variant">Konfirmasi</button>
+            </div>
         </div>
     </div>
 

@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UmaDigi Store - Digital Product & Creative Solution</title>
+    <title>UmaDigi Store — Belanja Produk Digital & Kreatif</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div id="app-container">
-        <!-- Sementara kita buat state loading sederhana sebelum logic navigasi berjalan -->
-        <div class="loading-state">
-            <p>Memuat UmaDigi Store...</p>
-        </div>
+<body style="background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #3B82F6 100%); color: #FFFFFF;">
+    <div id="app-container" class="loading-state" style="height: 100vh; color: #FFFFFF;">
+        <img src="assets/img/logo.png" alt="UmaDigi Store Logo" style="width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); background: #FFFFFF; padding: 4px;">
+        <h1 style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em;">UmaDigi Store</h1>
+        <div class="loading-spinner" style="border-color: rgba(255,255,255,0.3); border-top-color: #FFFFFF;"></div>
+        <p style="font-size: 0.85rem; opacity: 0.9;">Memuat aplikasi...</p>
     </div>
-
-    <!-- Script Modular akan kita tambahkan di sini pada langkah berikutnya -->
-     <script type="module" src="js/app.js"></script>
+    <script>
+        window.location.replace('pages/home.html');
+    </script>
 </body>
 </html>

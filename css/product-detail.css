@@ -1,360 +1,387 @@
-/* =========================================
-   LAYOUT UTAMA DETAIL PRODUK (Mobile-First)
-   ========================================= */
-.detail-container {
-    max-width: 100%;
-    margin: 0 auto 80px auto; /* bottom padding untuk action bar */
-    padding: 0;
-    background: #fff;
-}
+/* =====================================================
+   UmaDigi Store — Shopee Product Detail & Bottom Sheet
+   ===================================================== */
 
 .product-detail-layout {
     display: flex;
     flex-direction: column;
-    background: #fff;
+    gap: 10px;
+    padding-bottom: 80px;
 }
 
 @media (min-width: 768px) {
     .product-detail-layout {
-        flex-direction: row;
-        max-width: 1000px;
-        margin: 20px auto;
-        padding: 30px;
-        gap: 40px;
-        border-radius: 20px;
-        box-shadow: 0 2px 10px rgba(79,70,229,0.1);
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 20px;
+        align-items: start;
     }
 }
 
-/* =========================================
-   BAGIAN GAMBAR
-   ========================================= */
-.detail-image-gallery {
-    width: 100%;
-    background: #f8fafc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.detail-gallery {
     position: relative;
-    border-bottom: 1px solid #f0f0f0;
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 1 / 1;
 }
 
-@media (min-width: 768px) {
-    .detail-image-gallery {
-        width: 45%;
-        border-bottom: none;
-        border-radius: 16px;
-        overflow: hidden;
-        background: #f8fafc;
-    }
-}
-
-.detail-image-gallery img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-}
-
-/* =========================================
-   BAGIAN INFORMASI
-   ========================================= */
-.detail-info-box {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: #fff;
-}
-
-@media (min-width: 768px) {
-    .detail-info-box {
-        padding: 0;
-        width: 55%;
-    }
-}
-
-/* Harga & terjual */
-.price-terjual-row {
-    display: flex;
-    align-items: baseline;
-    gap: 15px;
-    margin-bottom: 10px;
-}
-
-.detail-price-lg {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: #4F46E5; /* Biru */
-}
-
-.sold-count {
-    font-size: 0.85rem;
-    color: #666;
-}
-
-/* Judul */
-.detail-title-lg {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #1F2937;
-    margin-bottom: 8px;
-    line-height: 1.4;
-}
-
-/* Rating */
-.rating-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.9rem;
-    color: #6B7280;
-    margin-bottom: 15px;
-}
-
-.rating-row .star {
-    color: #f59e0b;
-}
-
-/* Section headers */
-.detail-section-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #1F2937;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #E5E7EB;
-    padding-bottom: 8px;
-}
-
-/* Deskripsi */
-.description-text {
-    font-size: 0.9rem;
-    color: #555;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-/* Jaminan */
-.guarantee-text {
-    font-size: 0.9rem;
-    color: #6B7280;
-    margin-bottom: 20px;
-}
-
-/* =========================================
-   BOTTOM ACTION BAR (FIXED)
-   ========================================= */
-.bottom-action-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 1px solid #E5E7EB;
-    padding: 10px 15px;
-    display: flex;
-    gap: 10px;
-    z-index: 1000;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-}
-
-.bottom-action-bar button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: opacity 0.2s;
-}
-
-.bottom-action-bar .chat-btn {
-    background-color: #10B981;
-    color: white;
-    flex: 0 0 120px;
-}
-
-.bottom-action-bar .cart-btn {
-    background-color: #E5E7EB;
-    color: #1F2937;
-    flex: 1;
-}
-
-.bottom-action-bar .buy-btn {
-    background-color: #4F46E5;
-    color: white;
-    flex: 1.2;
-}
-
-/* Responsive small */
-@media (max-width: 380px) {
-    .bottom-action-bar {
-        padding: 8px 10px;
-    }
-    .bottom-action-bar button {
-        padding: 10px 5px;
-        font-size: 0.8rem;
-    }
-    .bottom-action-bar .chat-btn {
-        flex: 0 0 100px;
-    }
-}
-
-/* Padding bottom untuk konten agar tidak tertutup action bar */
-.detail-container {
-    padding-bottom: 70px;
-}
-
-@media (min-width: 768px) {
-    .bottom-action-bar {
-        position: static;
-        margin-top: 20px;
-        background: none;
-        border-top: none;
-        box-shadow: none;
-        padding: 0;
-        justify-content: flex-start;
-    }
-    .bottom-action-bar .chat-btn,
-    .bottom-action-bar .cart-btn,
-    .bottom-action-bar .buy-btn {
-        max-width: 200px;
-    }
-}
-
-/* =========================================
-   MODAL VARIAN (OVERLAY)
-   ========================================= */
-.variant-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
+.detail-gallery img {
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: none;
-    justify-content: center;
-    align-items: flex-end;
-    z-index: 2000;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.variant-overlay.show {
-    display: flex;
-    opacity: 1;
-}
-
-.variant-modal {
-    background: #fff;
-    width: 100%;
-    max-width: 600px;
-    border-radius: 16px 16px 0 0;
-    padding: 20px;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
-    transform: translateY(100%);
-    transition: transform 0.3s ease;
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
-.variant-overlay.show .variant-modal {
-    transform: translateY(0);
-}
-
-.variant-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
-
-.variant-product-info {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.variant-product-info img {
-    width: 70px;
-    height: 70px;
-    border-radius: 8px;
     object-fit: cover;
 }
 
-.variant-price {
-    color: #4F46E5;
-    font-weight: 800;
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-}
-
-.variant-stock {
-    font-size: 0.85rem;
-    color: #6B7280;
-}
-
-.variant-close {
-    background: none;
-    border: none;
-    font-size: 1.2rem;
+.wishlist-btn-large {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
     cursor: pointer;
-    color: #6B7280;
+    transition: var(--transition);
+}
+.wishlist-btn-large .material-symbols-outlined {
+    font-size: 24px;
+    color: #888888;
+}
+.wishlist-btn-large.active .material-symbols-outlined {
+    color: var(--primary);
+    font-variation-settings: 'FILL' 1;
 }
 
-.variant-group-title {
-    font-size: 0.95rem;
+.detail-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Shopee Flash Price Banner */
+.shopee-price-banner {
+    background: linear-gradient(90deg, #1E40AF 0%, #2563EB 60%, #3B82F6 100%);
+    color: #FFFFFF;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.shopee-price-main {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+.shopee-price-sub {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    text-decoration: line-through;
+    margin-top: 2px;
+}
+.shopee-flash-tag {
+    background: #FFE97A;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Main Product Title & Stats Card */
+.detail-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border);
+}
+
+.detail-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.detail-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+}
+.detail-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.detail-stat-item .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--accent);
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Shopee Clickable Selector Row */
+.shopee-select-row {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.shopee-select-row:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+.shopee-select-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Shopee Guarantee Strip */
+.guarantee-strip {
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+.g-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-weight: 500;
-    color: #1F2937;
+}
+.g-item .material-symbols-outlined {
+    font-size: 17px;
+    color: var(--primary);
+}
+
+/* Shopee Seller Card */
+.seller-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.seller-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.seller-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    position: relative;
+}
+.seller-mall-tag {
+    position: absolute;
+    bottom: -4px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 2px;
+}
+.seller-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.seller-status {
+    font-size: 0.75rem;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Description Box */
+.detail-desc-box h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+}
+.desc-content {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+/* Shopee Bottom Action Bar */
+.shopee-bottom-action-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 56px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 300;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.action-btn-teal {
+    background: #E6F9F6;
+    color: #009E88;
+    border: none;
+    border-right: 1px solid #CCF2EC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    gap: 2px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.action-btn-teal:hover { background: #D1F4EE; }
+.action-btn-teal .material-symbols-outlined { font-size: 20px; }
+
+.action-btn-cart {
+    flex: 1;
+    background: var(--secondary);
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.action-btn-cart:hover { background: var(--secondary-hover); }
+
+.action-btn-buy {
+    flex: 1.1;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.action-btn-buy:hover { background: var(--primary-hover); }
+
+/* Shopee Variant Bottom Sheet Modal */
+.variant-img-price {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+.variant-img-price img {
+    width: 84px;
+    height: 84px;
+    border-radius: var(--radius-xs);
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: #F8F8F8;
+}
+.v-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+}
+.v-stock-info {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.v-section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--divider);
+}
+.v-section h4 {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
     margin-bottom: 8px;
 }
 
-.variant-options {
+.v-chips-container {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 20px;
 }
 
-.variant-chip {
-    padding: 8px 14px;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    background: #fff;
-    font-size: 0.85rem;
+.v-chip {
+    padding: 7px 14px;
+    border-radius: var(--radius-xs);
+    background: #F5F5F5;
+    border: 1px solid transparent;
+    font-size: 0.82rem;
+    color: var(--text);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--transition);
 }
-
-.variant-chip.selected {
-    border-color: #4F46E5;
-    color: #4F46E5;
-    background: #EEF2FF;
+.v-chip:hover {
+    border-color: var(--primary);
 }
-
-.variant-confirm-btn {
-    width: 100%;
-    background-color: #4F46E5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 1rem;
+.v-chip.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
     font-weight: 600;
-    cursor: pointer;
-    margin-top: 10px;
 }
 
-.variant-confirm-btn:hover {
-    background-color: #4338CA;
+.v-qty-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
 }
-
-/* Custom Form Inputs di Modal */
-.custom-form-input {
-    margin-bottom: 10px;
+.v-qty-row span {
+    font-size: 0.85rem;
+    font-weight: 600;
 }

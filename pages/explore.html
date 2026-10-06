@@ -3,115 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore - UmaDigi Store V2</title>
-    <!-- Ikon Tab & Material Symbols -->
+    <title>Kategori & Jelajah — UmaDigi Store</title>
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/cards.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
-    <header class="navbar">
-        <a href="home.html" class="nav-brand">Eksplorasi Produk</a>
-        <div class="nav-actions">
-            <button class="icon-btn" onclick="window.location.href='search.html'" aria-label="Search">🔍</button>
+    <header class="top-header">
+        <a href="home.html" class="header-brand" title="UmaDigi Store">
+            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+        </a>
+        <a href="search.html" class="shopee-search-bar">
+            <span class="material-symbols-outlined">search</span>
+            <span class="search-placeholder">Cari di Kategori...</span>
+        </a>
+        <div class="header-right">
+            <select id="sort-select" class="sort-select" aria-label="Urutkan">
+                <option value="newest">Terbaru</option>
+                <option value="bestselling">Terlaris</option>
+                <option value="price-low">Termurah</option>
+                <option value="price-high">Termahal</option>
+            </select>
+            <a href="cart.html" class="btn-icon">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="cart-badge-count"></span>
+            </a>
         </div>
     </header>
 
-    <main style="padding: 20px; padding-bottom: 100px; max-width: 1200px; margin: 0 auto;">
-        <!-- Kategori Filter -->
-        <div class="categories-scroll" style="margin-bottom: 20px; padding: 0;">
-            <button class="category-chip active" onclick="filterCategory('Semua', this)">Semua</button>
-            <button class="category-chip" onclick="filterCategory('Digital', this)">Digital</button>
-            <button class="category-chip" onclick="filterCategory('Template', this)">Template</button>
-            <button class="category-chip" onclick="filterCategory('Preset', this)">Preset</button>
-            <button class="category-chip" onclick="filterCategory('Design', this)">Design</button>
-        </div>
+    <main class="page-content">
+        <!-- Category Chips (Dynamically synced with Firestore products) -->
+        <section class="category-section-card">
+            <div class="category-section-header">
+                <span class="category-section-title">Filter Kategori</span>
+                <span id="explore-count-label" style="font-size:0.75rem; color:var(--text-muted);">Semua Produk</span>
+            </div>
+            <div class="chips-container" id="explore-category-chips">
+                <button class="chip active" data-category="Semua">Semua</button>
+            </div>
+        </section>
 
-        <!-- Grid Produk Explore -->
-        <div class="product-grid" id="explore-products-grid">
-            <p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">Memuat katalog...</p>
-        </div>
+        <!-- Product Grid -->
+        <section class="explore-products-section">
+            <div class="product-grid" id="explore-products">
+                <!-- Products loaded by products.js -->
+            </div>
+        </section>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
         <a href="home.html" class="nav-item">
-            <span class="material-symbols-outlined">home</span><span>Home</span>
+            <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
-        <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">explore</span><span>Explore</span>
+        <a href="explore.html" class="nav-item active">
+            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
         </a>
         <a href="orders.html" class="nav-item">
-            <span class="material-symbols-outlined">local_shipping</span><span>Orders</span>
+            <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
-        <a href="cart.html" class="nav-item"> <!-- Menggantikan Wishlist -->
-            <div style="position: relative;">
-                <span class="material-symbols-outlined">shopping_cart</span>
-                <span class="cart-badge-count">0</span>
-            </div>
-            <span>Keranjang</span>
+        <a href="cart.html" class="nav-item">
+            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Profile</span>
+            <span class="material-symbols-outlined">person</span><span>Saya</span>
         </a>
     </nav>
 
-
     <script type="module" src="../js/app.js"></script>
-    <script type="module">
-        import { db } from "../js/firebase-config.js";
-        import { collection, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
-        const grid = document.getElementById("explore-products-grid");
-        let allProducts = [];
-
-        // Ambil semua produk aktif
-        onSnapshot(query(collection(db, "products"), where("isActive", "==", true)), (snapshot) => {
-            allProducts = [];
-            snapshot.forEach(docSnap => {
-                allProducts.push({ id: docSnap.id, ...docSnap.data() });
-            });
-            renderProducts(allProducts);
-        });
-
-        window.filterCategory = (category, element) => {
-            document.querySelectorAll('.category-chip').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-
-            if (category === 'Semua') {
-                renderProducts(allProducts);
-            } else {
-                const filtered = allProducts.filter(p => p.categoryName && p.categoryName.toLowerCase() === category.toLowerCase());
-                renderProducts(filtered);
-            }
-        };
-
-        function renderProducts(products) {
-            if (products.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px;">Tidak ada produk dalam kategori ini.</p>`;
-                return;
-            }
-            grid.innerHTML = "";
-            products.forEach(data => {
-                const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(data.price);
-                grid.insertAdjacentHTML('beforeend', `
-                    <a href="product-detail.html?id=${data.id}" class="product-card">
-                        <div class="product-image-container">
-                            <img src="${data.image || 'https://via.placeholder.com/300'}" alt="${data.name}" class="product-image" loading="lazy">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">${data.categoryName || 'Digital'}</span>
-                            <h3 class="product-title">${data.name}</h3>
-                            <span class="product-price">${formattedPrice}</span>
-                        </div>
-                    </a>
-                `);
-            });
-        }
-    </script>
+    <script type="module" src="../js/products.js"></script>
 </body>
 </html>

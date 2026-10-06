@@ -1,133 +1,150 @@
 import { auth, db } from "./firebase-config.js";
-import { 
-    createUserWithEmailAndPassword, 
-    signInWithEmailAndPassword, 
-    sendPasswordResetEmail 
+import { showToast } from "./utils.js";
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    updateProfile
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-// Menambahkan import dari Firestore
-import { 
-    doc, 
-    setDoc, 
-    serverTimestamp 
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
-// Fungsi utilitas untuk menampilkan pesan error di UI
-const showError = (elementId, message) => {
-    const errorElement = document.getElementById(elementId);
-    if(errorElement) {
-        errorElement.textContent = message;
-        errorElement.style.display = "block";
+document.addEventListener('DOMContentLoaded', () => {
+    // Toggle Password Visibility
+    document.querySelectorAll('.toggle-password').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (!input || !icon) return;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        });
+    });
+
+    // Register Handler
+    const registerForm = document.getElementById('register-form');
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+
+            const fullName = registerForm.fullName.value.trim();
+            const username = registerForm.username.value.trim();
+            const email = registerForm.email.value.trim();
+            const phone = registerForm.phone.value.trim();
+            const password = registerForm.password.value;
+            const confirmPassword = registerForm.confirmPassword.value;
+
+            if (password !== confirmPassword) {
+                showToast('Password dan Konfirmasi Password tidak cocok!', 'error');
+                return;
+            }
+            if (password.length < 6) {
+                showToast('Password minimal 6 karakter!', 'warning');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses Pendaftaran...';
+            window.__isRegistering = true;
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                try {
+                    await updateProfile(user, { displayName: fullName });
+                } catch {}
+
+                await setDoc(doc(db, "users", user.uid), {
+                    uid: user.uid,
+                    name: fullName,
+                    username: username,
+                    email: email,
+                    phone: phone,
+                    photoURL: '',
+                    role: 'user',
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+
+                window.__isRegistering = false;
+                showToast('Pendaftaran berhasil! Selamat datang di UmaDigi Store', 'success');
+                setTimeout(() => {
+                    window.location.replace('home.html');
+                }, 1000);
+            } catch (error) {
+                window.__isRegistering = false;
+                console.error("Auth error:", error);
+                let msg = 'Gagal mendaftar. Silakan coba lagi.';
+                if (error.code === 'auth/email-already-in-use') msg = 'Email ini sudah terdaftar.';
+                else if (error.code === 'auth/weak-password') msg = 'Password terlalu lemah (minimal 6 karakter).';
+                else if (error.code === 'auth/invalid-email') msg = 'Format email tidak valid.';
+                showToast(msg, 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Daftar Sekarang';
+            }
+        });
     }
-};
 
-// ==============================
-// 1. LOGIKA REGISTER DENGAN FIRESTORE
-// ==============================
-const registerForm = document.getElementById("register-form");
-if (registerForm) {
-    registerForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        
-        const btn = document.getElementById("reg-btn");
-        btn.disabled = true;
-        btn.textContent = "Memproses...";
+    // Login Handler
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            const email = loginForm.email.value.trim();
+            const password = loginForm.password.value;
 
-        // Mengambil seluruh input dari form
-        const fullName = document.getElementById("reg-name").value;
-        const username = document.getElementById("reg-username").value;
-        const email = document.getElementById("reg-email").value;
-        const password = document.getElementById("reg-password").value;
-        const confirmPassword = document.getElementById("reg-confirm").value;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memeriksa Akun...';
 
-        // Validasi password lokal
-        if (password !== confirmPassword) {
-            showError("reg-error", "Password dan Konfirmasi Password tidak cocok!");
-            btn.disabled = false;
-            btn.textContent = "Daftar Sekarang";
-            return;
-        }
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast('Login berhasil! Mengalihkan...', 'success');
+                setTimeout(() => {
+                    window.location.replace('home.html');
+                }, 600);
+            } catch (error) {
+                console.error("Login error:", error);
+                let msg = 'Email atau password salah.';
+                if (error.code === 'auth/too-many-requests') {
+                    msg = 'Terlalu banyak percobaan gagal. Coba beberapa saat lagi.';
+                }
+                showToast(msg, 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Log In';
+            }
+        });
+    }
 
-        try {
-            // 1. Mendaftarkan user ke Firebase Authentication
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const user = userCredential.user;
+    // Forgot Password Handler
+    const forgotPasswordLink = document.getElementById('forgot-password');
+    if (forgotPasswordLink) {
+        forgotPasswordLink.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('email');
+            const email = emailInput ? emailInput.value.trim() : '';
 
-            // 2. Membuat dokumen user di Firestore (Koleksi 'users')
-            await setDoc(doc(db, "users", user.uid), {
-                uid: user.uid,
-                name: fullName,
-                username: username,
-                email: email,
-                photoURL: "", // Dikosongkan, bisa diubah nanti di halaman profile
-                role: "user", // Default role untuk pendaftar baru
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
-            });
+            if (!email) {
+                showToast('Masukkan alamat email Anda terlebih dahulu pada kolom Email.', 'warning');
+                emailInput?.focus();
+                return;
+            }
 
-            alert("Registrasi berhasil! Silakan login dengan akun Anda.");
-            window.location.href = "login.html"; 
-        } catch (error) {
-            console.error("Register Error:", error);
-            let errorMessage = "Terjadi kesalahan saat registrasi.";
-            
-            if (error.code === "auth/email-already-in-use") errorMessage = "Email ini sudah terdaftar.";
-            if (error.code === "auth/weak-password") errorMessage = "Password terlalu lemah (minimal 6 karakter).";
-            
-            showError("reg-error", errorMessage);
-            btn.disabled = false;
-            btn.textContent = "Daftar Sekarang";
-        }
-    });
-}
-
-// ==============================
-// 2. LOGIKA LOGIN
-// ==============================
-const loginForm = document.getElementById("login-form");
-if (loginForm) {
-    loginForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        
-        const btn = document.getElementById("login-btn");
-        btn.disabled = true;
-        btn.textContent = "Memeriksa...";
-
-        const email = document.getElementById("login-email").value;
-        const password = document.getElementById("login-password").value;
-
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-            alert("Login berhasil!");
-            window.location.href = "../index.html"; 
-        } catch (error) {
-            console.error("Login Error:", error);
-            showError("login-error", "Email atau password salah. Silakan coba lagi.");
-            btn.disabled = false;
-            btn.textContent = "Masuk";
-        }
-    });
-}
-
-// ==============================
-// 3. LUPA PASSWORD
-// ==============================
-const forgotPasswordBtn = document.getElementById("forgot-password");
-if (forgotPasswordBtn) {
-    forgotPasswordBtn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("login-email").value;
-        
-        if (!email) {
-            showError("login-error", "Harap isi kolom email terlebih dahulu lalu klik 'Lupa Password?'.");
-            return;
-        }
-        
-        try {
-            await sendPasswordResetEmail(auth, email);
-            alert(`Link reset password telah dikirim ke ${email}. Silakan cek kotak masuk atau folder spam Anda.`);
-        } catch (error) {
-            console.error("Reset Password Error:", error);
-            showError("login-error", "Gagal mengirim email reset. Pastikan email Anda sudah benar.");
-        }
-    });
-}
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showToast(`Link reset password telah dikirim ke ${email}`, 'info');
+            } catch (error) {
+                console.error("Reset password error:", error);
+                showToast('Gagal mengirim email reset. Pastikan email benar.', 'error');
+            }
+        });
+    }
+});

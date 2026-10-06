@@ -1,0 +1,194 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================
+    // HELPER FUNCTIONS
+    // ============================================
+
+    // Cek apakah user sudah login
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Cek apakah user adalah pemilik dokumen
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Cek apakah user adalah admin
+    function isAdmin() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Validasi string tidak kosong
+    function isNonEmptyString(field) {
+      return field is string && field.size() > 0;
+    }
+
+    // Validasi angka positif
+    function isPositiveNumber(field) {
+      return field is number && field > 0;
+    }
+
+
+    // ============================================
+    // 1. USERS — Profil pengguna
+    // ============================================
+    match /users/{uid} {
+      // User bisa baca profil sendiri, admin bisa baca semua
+      allow read: if isOwner(uid) || isAdmin();
+
+      // User baru bisa buat profil sendiri saat registrasi
+      allow create: if isOwner(uid) &&
+        request.resource.data.role == 'user' &&
+        request.resource.data.uid == uid &&
+        isNonEmptyString(request.resource.data.name) &&
+        isNonEmptyString(request.resource.data.email);
+
+      // User bisa update profil sendiri, TAPI TIDAK BISA ubah role
+      allow update: if isOwner(uid) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'uid']);
+
+      // Admin bisa update siapa saja (termasuk ubah role)
+      allow update: if isAdmin();
+
+      // Hanya admin yang bisa hapus user
+      allow delete: if isAdmin();
+    }
+
+
+    // ============================================
+    // 2. PRODUCTS — Katalog produk (publik baca)
+    // ============================================
+    match /products/{productId} {
+      // Siapa saja bisa baca produk (termasuk guest untuk SEO)
+      // Tapi hanya produk aktif yang ditampilkan oleh client
+      allow read: if true;
+
+      // Hanya admin yang bisa CRUD produk
+      allow create: if isAdmin() &&
+        isNonEmptyString(request.resource.data.name) &&
+        isPositiveNumber(request.resource.data.price);
+
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+
+    // ============================================
+    // 3. BANNERS — Banner promosi (publik baca)
+    // ============================================
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // ============================================
+    // 4. CART — Keranjang belanja (privat per user)
+    // ============================================
+    match /cart/{uid} {
+      // Hanya pemilik yang bisa akses cart-nya
+      allow read, write: if isOwner(uid);
+
+      match /items/{itemId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+
+    // ============================================
+    // 5. ORDERS — Pesanan
+    // ============================================
+    match /orders/{orderId} {
+      // User bisa baca pesanan sendiri, admin bisa baca semua
+      allow read: if isAuthenticated() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+
+      // User bisa buat pesanan HANYA untuk dirinya sendiri
+      allow create: if isAuthenticated() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.orderStatus == 'pending' &&
+        isPositiveNumber(request.resource.data.total) &&
+        request.resource.data.items is list &&
+        request.resource.data.items.size() > 0;
+
+      // Hanya admin yang bisa update status pesanan
+      allow update: if isAdmin();
+
+      // Hanya admin yang bisa hapus pesanan
+      allow delete: if isAdmin();
+    }
+
+
+    // ============================================
+    // 6. CHATS — Chat pelanggan ↔ admin
+    // ============================================
+    match /chats/{uid} {
+      // Pemilik chat dan admin bisa baca/tulis metadata chat
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) || isAdmin();
+
+      // Pesan dalam chat
+      match /messages/{msgId} {
+        allow read: if isOwner(uid) || isAdmin();
+
+        // Pemilik atau admin bisa kirim pesan
+        allow create: if (isOwner(uid) || isAdmin()) &&
+          isNonEmptyString(request.resource.data.text) &&
+          request.resource.data.text.size() <= 2000;
+
+        // Pesan tidak bisa diubah atau dihapus setelah dikirim
+        allow update, delete: if false;
+      }
+    }
+
+
+    // ============================================
+    // 7. WISHLIST — Daftar favorit (privat per user)
+    // ============================================
+    match /wishlist/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /items/{itemId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+
+    // ============================================
+    // 8. NOTIFICATIONS — Notifikasi (privat per user)
+    // ============================================
+    match /notifications/{uid} {
+      allow read: if isOwner(uid);
+
+      match /items/{notifId} {
+        // User bisa baca notifikasi sendiri
+        allow read: if isOwner(uid);
+
+        // User bisa update (tandai sudah dibaca)
+        allow update: if isOwner(uid) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+
+        // Sistem (user terotentikasi) bisa buat notifikasi
+        // Idealnya ini dilakukan oleh Cloud Functions, tapi untuk sementara
+        // kita izinkan user terotentikasi untuk membuat notifikasi
+        allow create: if isAuthenticated();
+
+        // User bisa hapus notifikasi sendiri
+        allow delete: if isOwner(uid);
+      }
+    }
+
+
+    // ============================================
+    // DENY ALL — Blokir akses ke koleksi lain
+    // ============================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

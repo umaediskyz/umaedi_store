@@ -1,94 +1,237 @@
-/* Layout Profile */
-.profile-container {
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto;
-    padding-bottom: 100px; /* Ruang untuk bottom nav */
+/* =====================================================
+   UmaDigi Store — Shopee "Saya" (Profile & Wishlist)
+   ===================================================== */
+
+/* Shopee Blue Profile Hero Banner */
+.shopee-profile-hero {
+    background: var(--primary-gradient);
+    color: #FFFFFF;
+    margin: -8px -12px 12px -12px;
+    padding: 20px 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
 }
 
-.profile-header-card {
-    background-color: var(--surface);
-    padding: 30px 20px;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 20px;
-    border: 1px solid var(--border);
+.avatar-container {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
 }
 
 .profile-avatar {
-    width: 80px;
-    height: 80px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
-    background-color: var(--primary);
-    color: white;
-    font-size: 2rem;
-    font-weight: bold;
+    object-fit: cover;
+    border: 2.5px solid #FFFFFF;
+    background: #EFF6FF;
+}
+
+.avatar-edit-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #222222;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 15px auto;
+    border: 1.5px solid #FFFFFF;
+    cursor: pointer;
+}
+.avatar-edit-btn .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
 }
 
 .profile-name {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 5px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .profile-email {
-    font-size: 0.9rem;
-    color: var(--muted);
+    font-size: 0.78rem;
+    opacity: 0.9;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Detail Info Box */
-.profile-details-card {
-    background-color: var(--surface);
-    padding: 20px;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-sm);
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.profile-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    backdrop-filter: blur(4px);
+}
+.profile-pill.admin-badge {
+    background: #FFE97A;
+    color: #B45309;
+}
+
+/* Shopee "Pesanan Saya" Status Bar in Profile */
+.profile-orders-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    margin-bottom: 20px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-xs);
 }
 
-.profile-row {
+.profile-orders-header {
     display: flex;
     justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.95rem;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
 }
-
-.profile-row:last-child {
-    border-bottom: none;
-}
-
-.profile-label {
-    color: var(--muted);
-    font-weight: 500;
-}
-
-.profile-value {
+.profile-orders-header h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
     color: var(--text);
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.profile-orders-header a {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
 }
 
-/* Tombol Logout */
-.btn-logout {
-    width: 100%;
-    padding: 14px;
-    background-color: #fee2e2;
-    color: var(--danger);
-    border: none;
-    border-radius: var(--border-radius);
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
+.profile-orders-icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.order-status-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding: 4px;
+    border-radius: var(--radius-xs);
     transition: var(--transition);
 }
+.order-status-shortcut:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+.order-status-shortcut .material-symbols-outlined {
+    font-size: 26px;
+    color: var(--text-secondary);
+}
+.order-status-shortcut:hover .material-symbols-outlined {
+    color: var(--primary);
+}
+.shortcut-badge {
+    position: absolute;
+    top: -2px;
+    right: 16px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.62rem;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 99px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 1.5px solid #FFFFFF;
+}
 
-.btn-logout:hover {
-    background-color: var(--danger);
-    color: white;
+/* Menu Section */
+.profile-menu-section {
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-xs);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--divider);
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    text-align: left;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: #FAFAFA; }
+
+.menu-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    flex-shrink: 0;
+}
+.menu-icon .material-symbols-outlined { font-size: 19px; }
+
+.menu-label {
+    flex: 1;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.menu-value {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.chevron {
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.logout-section {
+    margin-bottom: 16px;
 }

@@ -3,145 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notifikasi - UmaDigi Store V2</title>
-    
-    <!-- Favicon / Logo Tab -->
-    <link rel="icon" type="image/png" href="../img/logo.png">
-
+    <title>Notifikasi — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
     <style>
-        .notif-container {
-            padding: 20px;
-            max-width: 600px;
-            margin: 0 auto 80px auto;
-        }
-
-        .notif-card {
-            background: var(--surface);
-            padding: 16px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow-sm);
-            border-left: 4px solid var(--primary);
+        .notification-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 13px 14px;
+            margin-bottom: 8px;
             display: flex;
-            flex-direction: column;
-            gap: 6px;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
         }
-
+        .notification-card:hover { border-color: var(--primary); }
+        .notification-card.unread {
+            background: #EFF6FF;
+            border-left: 3.5px solid var(--primary);
+        }
+        .notif-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
         .notif-title {
-            font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.86rem;
             color: var(--text);
-            margin: 0;
+            margin-bottom: 3px;
         }
-
         .notif-message {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
             line-height: 1.4;
+            margin-bottom: 5px;
         }
-
         .notif-time {
-            font-size: 0.75rem;
-            color: var(--muted);
-            align-self: flex-end;
-        }
-
-        .empty-notif {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--muted);
-        }
-
-        .empty-notif .icon {
-            font-size: 3rem;
-            margin-bottom: 12px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
-    <!-- Header Navbar -->
-    <header class="navbar">
-        <button class="icon-btn" onclick="window.history.back()" aria-label="Kembali">🔙</button>
-        <a href="home.html" class="nav-brand" style="margin-left: 10px;">
-            <img src="/assets/img/brand.png" alt="UmaDigi Logo" class="nav-logo">
-            <span>Notifikasi</span>
-        </a>
-        <div style="width: 32px;"></div>
+    <header class="top-header">
+        <div class="header-left">
+            <button class="btn-icon" onclick="history.back()">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="header-title">Notifikasi</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn-icon" id="btn-mark-all" title="Tandai semua dibaca">
+                <span class="material-symbols-outlined">done_all</span>
+            </button>
+        </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="notif-container">
-        <div id="notifications-list">
-            <p style="text-align: center; color: var(--muted); padding: 40px;">Memuat notifikasi...</p>
-        </div>
+    <main class="page-content">
+        <div id="notifications-list"></div>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-        <a href="home.html" class="nav-item"><span>🏠</span><span>Home</span></a>
-        <a href="explore.html" class="nav-item"><span>🧭</span><span>Explore</span></a>
-        <a href="orders.html" class="nav-item"><span>📦</span><span>Orders</span></a>
-        <a href="wishlist.html" class="nav-item"><span>❤️</span><span>Wishlist</span></a>
-        <a href="profile.html" class="nav-item"><span>👤</span><span>Profile</span></a>
+        <a href="home.html" class="nav-item">
+            <span class="material-symbols-outlined">home</span><span>Beranda</span>
+        </a>
+        <a href="explore.html" class="nav-item">
+            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
+        </a>
+        <a href="orders.html" class="nav-item">
+            <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
+        </a>
+        <a href="cart.html" class="nav-item">
+            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="cart-badge-count"></span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="material-symbols-outlined">person</span><span>Saya</span>
+        </a>
     </nav>
 
     <script type="module" src="../js/app.js"></script>
     <script type="module">
-        import { auth, db } from "../js/firebase-config.js";
+        import { auth, db, isRealUser } from "../js/firebase-config.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-        import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { collection, onSnapshot, doc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { sanitize, formatTimeAgo, showSkeleton, showToast } from "../js/utils.js";
 
-        const container = document.getElementById("notifications-list");
+        const listContainer = document.getElementById("notifications-list");
+        const btnMarkAll = document.getElementById("btn-mark-all");
+        let currentUser = null;
+        let unreadIds = [];
+
+        showSkeleton(listContainer, 4, 'list');
 
         onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // Ambil notifikasi pengguna berdasarkan userId
-                const q = query(
-                    collection(db, "notifications"), 
-                    where("userId", "==", user.uid)
-                );
-
-                onSnapshot(q, (snapshot) => {
-                    if (snapshot.empty) {
-                        container.innerHTML = `
-                            <div class="empty-notif">
-                                <div class="icon">🔔</div>
-                                <h3 style="color: var(--text); margin-bottom: 8px;">Belum Ada Notifikasi</h3>
-                                <p style="margin: 0;">Informasi pesanan dan update promo akan muncul di sini.</p>
-                            </div>
-                        `;
-                        return;
-                    }
-
-                    container.innerHTML = "";
-                    
-                    const docs = [];
-                    snapshot.forEach(docSnap => docs.push({ id: docSnap.id, ...docSnap.data() }));
-                    // Urutkan dari notifikasi terbaru
-                    docs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
-                    docs.forEach(n => {
-                        const dateStr = n.createdAt ? new Date(n.createdAt.seconds * 1000).toLocaleString('id-ID', {
-                            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-                        }) : 'Baru saja';
-
-                        container.insertAdjacentHTML('beforeend', `
-                            <div class="notif-card">
-                                <h4 class="notif-title">${n.title || 'Pemberitahuan'}</h4>
-                                <p class="notif-message">${n.message || ''}</p>
-                                <span class="notif-time">${dateStr}</span>
-                            </div>
-                        `);
-                    });
-                }, (error) => {
-                    console.error("Gagal mengambil notifikasi:", error);
-                    container.innerHTML = `<p style="text-align: center; color: var(--danger);">Gagal memuat notifikasi.</p>`;
-                });
+            if (isRealUser(user)) {
+                currentUser = user;
+                loadNotifications();
             } else {
-                window.location.replace("login.html");
+                currentUser = null;
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <h3>Notifikasi Saya</h3>
+                        <p>Silakan masuk ke akun Anda untuk melihat notifikasi pesanan & promo.</p>
+                        <button type="button" class="btn btn-primary" onclick="window.openAuthModal('login')">Masuk / Daftar Akun</button>
+                    </div>
+                `;
+                window.openAuthModal?.('login');
+            }
+        });
+
+        function getIconForType(type) {
+            switch (type) {
+                case 'order': return 'shopping_bag';
+                case 'shipping': return 'local_shipping';
+                case 'chat': return 'chat';
+                default: return 'notifications';
+            }
+        }
+
+        function loadNotifications() {
+            onSnapshot(collection(db, `notifications/${currentUser.uid}/items`), (snapshot) => {
+                listContainer.innerHTML = '';
+                unreadIds = [];
+
+                if (snapshot.empty) {
+                    listContainer.innerHTML = `
+                        <div class="empty-state">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <h3>Belum Ada Notifikasi</h3>
+                            <p>Update status pesanan & promo akan muncul di sini.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const items = [];
+                snapshot.forEach(docSnap => items.push({ id: docSnap.id, ...docSnap.data() }));
+                items.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+                items.forEach(notif => {
+                    if (!notif.isRead) unreadIds.push(notif.id);
+                    const card = document.createElement("div");
+                    card.className = `notification-card ${notif.isRead ? '' : 'unread'}`;
+                    card.innerHTML = `
+                        <div class="notif-icon">
+                            <span class="material-symbols-outlined">${getIconForType(notif.type)}</span>
+                        </div>
+                        <div style="flex:1">
+                            <div class="notif-title">${sanitize(notif.title || 'Info UmaDigi Store')}</div>
+                            <div class="notif-message">${sanitize(notif.message || '')}</div>
+                            <div class="notif-time">${formatTimeAgo(notif.createdAt)}</div>
+                        </div>
+                    `;
+                    card.addEventListener("click", async () => {
+                        if (!notif.isRead) {
+                            try {
+                                await updateDoc(doc(db, `notifications/${currentUser.uid}/items`, notif.id), { isRead: true });
+                            } catch {}
+                        }
+                        if (notif.link) {
+                            window.location.href = notif.link;
+                        }
+                    });
+                    listContainer.appendChild(card);
+                });
+            }, () => {
+                listContainer.innerHTML = '<div class="empty-state"><p>Gagal memuat notifikasi.</p></div>';
+            });
+        }
+
+        btnMarkAll.addEventListener("click", async () => {
+            if (!currentUser || unreadIds.length === 0) {
+                showToast("Semua notifikasi sudah dibaca", "info");
+                return;
+            }
+            try {
+                const batch = writeBatch(db);
+                unreadIds.forEach(id => {
+                    batch.update(doc(db, `notifications/${currentUser.uid}/items`, id), { isRead: true });
+                });
+                await batch.commit();
+                showToast("Semua notifikasi ditandai sudah dibaca", "success");
+            } catch {
+                showToast("Gagal memperbarui notifikasi", "error");
             }
         });
     </script>

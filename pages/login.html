@@ -3,37 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - UmaDigi Store V2</title>
+    <title>Log In — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/forms.css">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
-<body>
+<body class="auth-body">
     <div class="auth-container">
-        <div class="auth-card">
-            <h2>Selamat Datang Kembali</h2>
-            <p>Login untuk mengakses UmaDigi Store</p>
-            
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-email">Email</label>
-                    <input type="email" id="login-email" required placeholder="Masukkan email Anda">
+        <div class="auth-header">
+            <div class="auth-brand-icon">
+                <img src="../assets/img/logo.png" alt="UmaDigi Store Logo">
+            </div>
+            <h1 class="brand-logo">UmaDigi Store</h1>
+            <p class="auth-subtitle">Log In untuk mulai belanja produk digital & kreatif</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">mail</span>
+                    <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
                 </div>
-                <div class="form-group">
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" required placeholder="Masukkan password">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">lock</span>
+                    <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                    <button type="button" class="btn-icon toggle-password" data-target="password" tabindex="-1">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
                 </div>
-                
-                <div id="login-error" class="error-message"></div>
-                
-                <button type="submit" class="btn-primary" id="login-btn">Masuk</button>
-            </form>
-            
-            <p class="auth-link">Belum punya akun? <a href="register.html">Daftar di sini</a></p>
-            <p class="auth-link"><a href="#" id="forgot-password">Lupa Password?</a></p>
+            </div>
+
+            <div class="form-options">
+                <a href="#" id="forgot-password" class="auth-link">Lupa Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Log In</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Baru di UmaDigi Store? <a href="register.html" class="auth-link">Daftar Sekarang</a></p>
         </div>
     </div>
 
+    <div id="toast-container"></div>
+
+    <script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/auth.js"></script>
 </body>
 </html>

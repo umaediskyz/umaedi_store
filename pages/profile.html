@@ -3,42 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Saya - UmaDigi Store V2</title>
+    <title>Saya — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/profile.css">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-brand" style="margin: 0 auto; font-size: 1.2rem;">Profil Saya</div>
+    <header class="top-header">
+        <div class="header-left">
+            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <h1 class="header-title">Akun Saya</h1>
+        </div>
+        <div class="header-right">
+            <button type="button" class="btn-icon" id="btn-open-settings" title="Edit Profil">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <a href="cart.html" class="btn-icon">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="cart-badge-count"></span>
+            </a>
+            <a href="chat.html" class="btn-icon">
+                <span class="material-symbols-outlined">chat</span>
+                <span class="cart-badge-count chat-badge-count" style="display:none;"></span>
+            </a>
+        </div>
     </header>
 
-    <main class="profile-container" id="profile-content">
-        <div style="text-align: center; padding: 50px; color: var(--muted);">
-            Memuat profil...
-        </div>
+    <main class="page-content">
+        <!-- Shopee Blue Hero Profile Card -->
+        <section class="shopee-profile-hero">
+            <div class="avatar-container">
+                <img src="https://ui-avatars.com/api/?name=User&background=EFF6FF&color=2563EB" alt="Avatar" id="profile-avatar" class="profile-avatar">
+                <label for="avatar-upload" class="avatar-edit-btn" title="Ubah Foto Profil">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                </label>
+                <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+            </div>
+            <div class="profile-info">
+                <h2 id="profile-name" class="profile-name">Memuat...</h2>
+                <p id="profile-email" class="profile-email">...</p>
+                <div class="profile-badges">
+                    <span id="profile-role" class="profile-pill">Member Shopee</span>
+                    <span id="profile-joined" class="profile-pill">Aktif</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Seller Centre Shortcut (Visible if Admin) -->
+        <a href="admin.html" data-admin-access style="display:none; background:linear-gradient(90deg, #1E293B, #334155); color:#FFFFFF; padding:12px 14px; border-radius:var(--radius-sm); margin-bottom:10px; align-items:center; justify-content:space-between; width:100%; box-shadow:var(--shadow-sm);">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <span class="material-symbols-outlined" style="color:#FFCE3D; font-size:24px;">storefront</span>
+                <div>
+                    <div style="font-size:0.88rem; font-weight:700;">Seller Centre (Dashboard Admin)</div>
+                    <div style="font-size:0.72rem; opacity:0.85;">Kelola Produk, Pesanan, Banner & Chat Pelanggan</div>
+                </div>
+            </div>
+            <span class="material-symbols-outlined">chevron_right</span>
+        </a>
+
+        <!-- Shopee "Pesanan Saya" Status Bar -->
+        <section class="profile-orders-card">
+            <div class="profile-orders-header">
+                <h3>
+                    <span class="material-symbols-outlined" style="color:var(--primary); font-size:19px;">receipt_long</span>
+                    Pesanan Saya
+                </h3>
+                <a href="orders.html">
+                    Lihat Riwayat Pesanan <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+                </a>
+            </div>
+            <div class="profile-orders-icons">
+                <a href="orders.html?status=pending" class="order-status-shortcut">
+                    <span class="material-symbols-outlined">schedule</span>
+                    <span>Menunggu</span>
+                    <span class="shortcut-badge" id="badge-order-pending">0</span>
+                </a>
+                <a href="orders.html?status=processing" class="order-status-shortcut">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span>Diproses</span>
+                    <span class="shortcut-badge" id="badge-order-processing">0</span>
+                </a>
+                <a href="orders.html?status=completed" class="order-status-shortcut">
+                    <span class="material-symbols-outlined">verified</span>
+                    <span>Selesai</span>
+                    <span class="shortcut-badge" id="badge-order-completed">0</span>
+                </a>
+                <a href="chat.html" class="order-status-shortcut">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span>Bantuan CS</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Shopee Menu List -->
+        <section class="profile-menu-section">
+            <a href="wishlist.html" class="menu-item">
+                <div class="menu-icon"><span class="material-symbols-outlined">favorite</span></div>
+                <div class="menu-label">Favorit Saya (Wishlist)</div>
+                <div class="menu-value" id="wishlist-count"></div>
+                <span class="material-symbols-outlined chevron">chevron_right</span>
+            </a>
+            <a href="notifications.html" class="menu-item">
+                <div class="menu-icon" style="background:#FFF8E1; color:#F59E0B;"><span class="material-symbols-outlined">notifications</span></div>
+                <div class="menu-label">Notifikasi Saya</div>
+                <span class="material-symbols-outlined chevron">chevron_right</span>
+            </a>
+            <a href="chat.html" class="menu-item">
+                <div class="menu-icon" style="background:#E6F9F6; color:var(--secondary);"><span class="material-symbols-outlined">chat</span></div>
+                <div class="menu-label">Chat dengan Admin</div>
+                <span class="material-symbols-outlined chevron">chevron_right</span>
+            </a>
+            <button type="button" class="menu-item" id="menu-edit-profile">
+                <div class="menu-icon" style="background:#EBF5FF; color:#2563EB;"><span class="material-symbols-outlined">manage_accounts</span></div>
+                <div class="menu-label">Pengaturan Profil & Akun</div>
+                <span class="material-symbols-outlined chevron">chevron_right</span>
+            </button>
+            <button type="button" class="menu-item" id="menu-about-app">
+                <div class="menu-icon" style="background:#F3E8FF; color:#7C3AED;"><span class="material-symbols-outlined">info</span></div>
+                <div class="menu-label">Tentang UmaDigi Store</div>
+                <span class="material-symbols-outlined chevron">chevron_right</span>
+            </button>
+        </section>
+
+        <!-- Logout Button -->
+        <section class="logout-section">
+            <button type="button" id="btn-logout" class="btn btn-outline btn-block btn-lg">
+                <span class="material-symbols-outlined">logout</span> Log Out Akun
+            </button>
+        </section>
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Modal Edit Profile / Settings -->
+    <div id="modal-edit-profile" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--divider); margin-bottom:14px;">
+                <h3 style="font-size:1rem; font-weight:700;">Edit Profil Saya</h3>
+                <button type="button" class="btn-icon" id="close-edit-profile"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <form id="form-edit-profile">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="edit-profile-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="edit-profile-username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>No. WhatsApp</label>
+                    <input type="tel" id="edit-profile-phone" class="form-control" placeholder="081234567890">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Simpan Perubahan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal About Store -->
+    <div id="modal-about-store" class="modal-overlay">
+        <div class="modal-content text-center">
+            <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn-icon" id="close-about-store"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <img src="../assets/img/logo.png" alt="UmaDigi Store Logo" style="width:64px;height:64px;border-radius:14px;margin:0 auto 10px;box-shadow:0 4px 12px rgba(37,99,235,0.25);">
+            <h3 style="font-size:1.1rem; font-weight:800; color:var(--primary);">UmaDigi Store</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin:8px 0 16px;">
+                Platform belanja produk digital, template kreatif, preset, dan merchandise original terpercaya dengan proses instan & garansi penuh.
+            </p>
+            <div style="background:#EFF6FF; border:1px solid #DBEAFE; padding:10px; border-radius:6px; font-size:0.78rem; color:var(--text-secondary);">
+                Versi Aplikasi: <strong>Blue Edition v3.6</strong><br>
+                Support: Chat Admin 24/7
+            </div>
+        </div>
+    </div>
+
     <nav class="bottom-nav">
-        <a href="home.html" class="nav-item active">
-            <span class="material-symbols-outlined">home</span><span>Home</span>
+        <a href="home.html" class="nav-item">
+            <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">explore</span><span>Explore</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
         </a>
         <a href="orders.html" class="nav-item">
-            <span class="material-symbols-outlined">local_shipping</span><span>Orders</span>
+            <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
-        <a href="wishlist.html" class="nav-item">
-            <span class="material-symbols-outlined">favorite</span><span>Wishlist</span>
+        <a href="cart.html" class="nav-item">
+            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="cart-badge-count"></span>
         </a>
-        <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Profile</span>
+        <a href="profile.html" class="nav-item active">
+            <span class="material-symbols-outlined">person</span><span>Saya</span>
         </a>
     </nav>
-
 
     <script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/profile.js"></script>

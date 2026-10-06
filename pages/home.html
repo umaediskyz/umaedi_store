@@ -3,223 +3,254 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UmaDigi Store V2</title>
+    <title>UmaDigi Store — Belanja Produk Digital & Kreatif</title>
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/cards.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
-    <header class="navbar">
-        <a href="home.html" class="nav-brand">
-            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="nav-logo">
-            <span>UmaDigi Store</span>
+    <!-- Shopee Sticky Header with UmaDigi Logo & Embedded Search Bar -->
+    <header class="top-header">
+        <a href="home.html" class="header-brand" title="UmaDigi Store">
+            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <span>UmaDigi</span>
         </a>
-        <div class="nav-actions">
-            <button class="icon-btn" onclick="window.location.href='search.html'"><span class="material-symbols-outlined">search</span></button>
-            <button class="icon-btn" onclick="window.location.href='notifications.html'"><span class="material-symbols-outlined">notifications</span></button>
-            <button class="admin-access-btn" id="admin-access-btn" data-admin-access style="display:none;" onclick="window.location.href='admin.html'">Admin</button>
+        <a href="search.html" class="shopee-search-bar" aria-label="Cari di UmaDigi Store">
+            <span class="material-symbols-outlined">search</span>
+            <span class="search-placeholder">Cari produk digital, preset, template...</span>
+        </a>
+        <div class="header-right">
+            <a href="cart.html" class="btn-icon" aria-label="Keranjang">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="cart-badge-count"></span>
+            </a>
+            <a href="chat.html" class="btn-icon" aria-label="Chat">
+                <span class="material-symbols-outlined">chat</span>
+                <span class="cart-badge-count chat-badge-count" style="display:none;"></span>
+            </a>
+            <a href="notifications.html" class="btn-icon" aria-label="Notifikasi">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="cart-badge-count notif-badge-count" id="notif-badge" style="display:none;"></span>
+            </a>
+            <a href="admin.html" class="btn-icon" data-admin-access style="display: none;" title="Seller Centre / Admin">
+                <span class="material-symbols-outlined">storefront</span>
+            </a>
         </div>
     </header>
 
-    <main style="padding: 20px; max-width: 1200px; margin: 0 auto; padding-bottom: 100px;">
-        <!-- Banner Dinamis -->
-        <div class="banner-wrapper" id="banner-wrapper" style="display: none;">
+    <main class="page-content">
+        <!-- Banner Carousel -->
+        <section class="banner-wrapper" id="banner-wrapper">
             <div class="banner-slides" id="banner-slides"></div>
             <div class="banner-dots" id="banner-dots"></div>
-        </div>
+        </section>
 
-        <!-- Kategori (Kartu) -->
-        <div class="category-cards">
-            <div class="category-card" onclick="window.location.href='explore.html'">
-                <span class="material-symbols-outlined">apps</span>
-                <span>Semua</span>
+        <!-- Shopee Wallet / Feature Strip -->
+        <section class="shopee-wallet-bar">
+            <div class="wallet-item">
+                <div class="wallet-icon orange"><span class="material-symbols-outlined">bolt</span></div>
+                <span class="wallet-title">Proses Instan</span>
+                <span class="wallet-sub">Kirim Cepat</span>
             </div>
-            <div class="category-card" onclick="window.location.href='explore.html'">
-                <span class="material-symbols-outlined">insert_chart</span>
-                <span>Digital</span>
+            <div class="wallet-item">
+                <div class="wallet-icon teal"><span class="material-symbols-outlined">verified</span></div>
+                <span class="wallet-title">100% Original</span>
+                <span class="wallet-sub">Bergaransi</span>
             </div>
-            <div class="category-card" onclick="window.location.href='explore.html'">
-                <span class="material-symbols-outlined">web</span>
-                <span>Template</span>
+            <div class="wallet-item">
+                <div class="wallet-icon gold"><span class="material-symbols-outlined">local_offer</span></div>
+                <span class="wallet-title">Harga Termurah</span>
+                <span class="wallet-sub">Promo Tiap Hari</span>
             </div>
-            <div class="category-card" onclick="window.location.href='explore.html'">
-                <span class="material-symbols-outlined">photo_camera</span>
-                <span>Preset</span>
+            <div class="wallet-item">
+                <div class="wallet-icon blue"><span class="material-symbols-outlined">support_agent</span></div>
+                <span class="wallet-title">Support 24/7</span>
+                <span class="wallet-sub">Siap Bantu</span>
             </div>
-        </div>
+        </section>
 
-        <h2 class="section-title" style="margin-top: 20px; margin-bottom: 15px;">Produk Terbaru</h2>
-        <div class="product-grid" id="featured-products">
-            <p style="text-align: center; color: var(--muted); padding: 40px; grid-column: 1/-1;">Memuat produk...</p>
-        </div>
-
-        <!-- Keunggulan Layanan -->
-        <div class="features-section">
-            <div class="feature-item">
-                <span class="material-symbols-outlined">local_shipping</span>
-                <h4>Pengiriman Cepat</h4>
-                <p>File dikirim langsung setelah pembayaran.</p>
-            </div>
-            <div class="feature-item">
-                <span class="material-symbols-outlined">verified_user</span>
-                <h4>100% Original</h4>
-                <p>Produk digital asli dan berkualitas.</p>
-            </div>
-            <div class="feature-item">
-                <span class="material-symbols-outlined">support_agent</span>
-                <h4>Dukungan 24/7</h4>
-                <p>Tim support siap membantu Anda.</p>
-            </div>
-            <div class="feature-item">
-                <span class="material-symbols-outlined">autorenew</span>
-                <h4>Update Gratis</h4>
-                <p>Dapatkan update untuk produk yang dibeli.</p>
-            </div>
-        </div>
-
-        <!-- Testimoni -->
-        <div class="testimonials-section">
-            <h2>Apa Kata Mereka?</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p>"Produknya sangat membantu, kualitas luar biasa!"</p>
-                    <div class="testimonial-author">- Budi</div>
+        <!-- Shopee Flash Sale Section -->
+        <section class="flash-sale-card" id="flash-sale-section">
+            <div class="flash-sale-header">
+                <div class="flash-sale-brand">
+                    <span class="flash-sale-title">
+                        <span class="material-symbols-outlined">bolt</span>FLASH SALE
+                    </span>
+                    <div class="countdown-timer">
+                        <span class="timer-box" id="fs-hours">02</span>:
+                        <span class="timer-box" id="fs-mins">45</span>:
+                        <span class="timer-box" id="fs-secs">19</span>
+                    </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p>"Pengiriman cepat, file lengkap. Recommended!"</p>
-                    <div class="testimonial-author">- Siti</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★☆</div>
-                    <p>"Banyak pilihan dan harga terjangkau. Mantap."</p>
-                    <div class="testimonial-author">- Andi</div>
+                <a href="explore.html" style="font-size: 0.78rem; font-weight: 600; color: var(--primary); display:flex; align-items:center;">
+                    Lihat Semua <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+                </a>
+            </div>
+            <div class="flash-sale-scroll" id="flash-sale-list">
+                <!-- Populated by products.js -->
+            </div>
+        </section>
+
+        <!-- Shopee Rekomendasi Section -->
+        <section class="featured-products-section">
+            <div class="rekomendasi-sticky-bar">
+                <div class="rekomendasi-title">Rekomendasi Pilihan</div>
+                <div class="chips-container" id="home-category-chips">
+                    <button class="chip active" data-category="Semua">Semua</button>
                 </div>
             </div>
-        </div>
+            <div class="product-grid" id="featured-products">
+                <!-- Products loaded by products.js -->
+            </div>
+        </section>
+
+        <!-- Floating Chat Button -->
+        <a href="chat.html" class="fab-chat">
+            <span class="material-symbols-outlined">support_agent</span>
+            <span>Chat Admin</span>
+        </a>
     </main>
 
-    <!-- Floating Chat Button -->
-    <div class="floating-chat-container" id="floating-chat">
-        <div class="chat-bubble-options" id="chat-options" style="display: none;">
-            <div class="chat-option" onclick="window.location.href='chat.html'">
-                <span class="material-symbols-outlined">support_agent</span>
-                <span>Chat Admin</span>
-            </div>
-            <div class="chat-option" onclick="alert('Fitur UmaDigi Support segera hadir!')">
-                <span class="material-symbols-outlined">chat</span>
-                <span>UmaDigi Support</span>
-                <small>Segera Hadir</small>
-            </div>
-        </div>
-        <button class="floating-chat-btn" id="floating-chat-btn">
-            <span class="material-symbols-outlined">chat</span>
-        </button>
-    </div>
-
-    <!-- Bottom Navigation -->
+    <!-- Shopee Bottom Navigation -->
     <nav class="bottom-nav">
-        <a href="home.html" class="nav-item">
-            <span class="material-symbols-outlined">home</span><span>Home</span>
+        <a href="home.html" class="nav-item active">
+            <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">explore</span><span>Explore</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
         </a>
         <a href="orders.html" class="nav-item">
-            <span class="material-symbols-outlined">local_shipping</span><span>Orders</span>
+            <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
         <a href="cart.html" class="nav-item">
-            <div style="position: relative;">
-                <span class="material-symbols-outlined">shopping_cart</span>
-                <span class="cart-badge-count">0</span>
-            </div>
-            <span>Keranjang</span>
+            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Profile</span>
+            <span class="material-symbols-outlined">person</span><span>Saya</span>
         </a>
     </nav>
 
     <script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/products.js"></script>
     <script type="module">
-        import { db } from "../js/firebase-config.js";
-        import { collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { db, ensureGuestOrUserSession } from "../js/firebase-config.js";
+        import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+        import { sanitize } from "../js/utils.js";
 
-        const bannerSlides = document.getElementById("banner-slides");
-        const bannerDots = document.getElementById("banner-dots");
-        const bannerWrapper = document.getElementById("banner-wrapper");
+        const bannerSlides = document.getElementById('banner-slides');
+        const bannerDots = document.getElementById('banner-dots');
+
+        const DEFAULT_BANNERS = [
+            {
+                title: "Promo Spesial UmaDigi Store — Diskon Produk Digital & Kreatif!",
+                imageUrl: "../assets/img/umadigi-hero.png"
+            },
+            {
+                title: "Koleksi Eksklusif & Merchandise Pilihan Terbaik",
+                imageUrl: "../assets/img/pmjkt48.png"
+            }
+        ];
 
         let currentSlide = 0;
-        let bannerCount = 0;
-        let slideInterval;
+        let slideInterval = null;
+        let slidesData = [];
+        let touchStartX = 0;
 
-        onSnapshot(query(collection(db, "banners"), orderBy("createdAt", "desc")), (snapshot) => {
-            bannerSlides.innerHTML = ""; bannerDots.innerHTML = "";
-            bannerCount = snapshot.size;
-            if (bannerCount === 0) { bannerWrapper.style.display = 'none'; return; }
-            
-            bannerWrapper.style.display = 'block';
-            let index = 0;
-            snapshot.forEach(docSnap => {
-                const b = docSnap.data();
-                bannerSlides.innerHTML += `
-                    <div class="banner-slide">
-                        <img src="${b.imageUrl}" alt="${b.title}">
-                        <div class="banner-overlay">
-                            <div class="banner-title">${b.title}</div>
-                        </div>
-                    </div>`;
-                bannerDots.innerHTML += `<div class="dot ${index === 0 ? 'active' : ''}" data-idx="${index}"></div>`;
-                index++;
+        function renderBanners(banners) {
+            slidesData = banners.length > 0 ? banners : DEFAULT_BANNERS;
+            currentSlide = 0;
+
+            bannerSlides.innerHTML = slidesData.map((b, i) => `
+                <div class="banner-slide" style="transform: translateX(${i * 100}%)">
+                    <img src="${b.imageUrl || '../assets/img/umadigi-hero.png'}" alt="${sanitize(b.title || 'Promo')}" onerror="this.src='../assets/img/umadigi-hero.png'">
+                    <div class="banner-overlay">
+                        <div class="banner-caption">${sanitize(b.title || '')}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            bannerDots.innerHTML = slidesData.map((_, i) => `
+                <div class="dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>
+            `).join('');
+
+            bannerDots.querySelectorAll('.dot').forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    goToSlide(Number(e.currentTarget.dataset.index));
+                });
             });
+
             startAutoSlide();
-        });
+        }
 
         function goToSlide(index) {
-            if (index >= bannerCount) currentSlide = 0;
-            else if (index < 0) currentSlide = bannerCount - 1;
-            else currentSlide = index;
+            if (slidesData.length <= 1) return;
+            const slides = bannerSlides.querySelectorAll('.banner-slide');
+            const dots = bannerDots.querySelectorAll('.dot');
+            if (!slides.length) return;
 
-            bannerSlides.style.transform = `translateX(-${currentSlide * 100}%)`;
-            document.querySelectorAll(".dot").forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
+            currentSlide = (index + slidesData.length) % slidesData.length;
+            slides.forEach((slide, i) => {
+                slide.style.transform = `translateX(${(i - currentSlide) * 100}%)`;
             });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            startAutoSlide();
         }
 
         function startAutoSlide() {
             clearInterval(slideInterval);
-            slideInterval = setInterval(() => goToSlide(currentSlide + 1), 4000);
+            if (slidesData.length > 1) {
+                slideInterval = setInterval(() => goToSlide(currentSlide + 1), 4000);
+            }
         }
 
-        let startX = 0;
-        bannerWrapper.addEventListener('touchstart', e => {
-            startX = e.changedTouches[0].screenX;
-            clearInterval(slideInterval);
-        }, {passive: true});
-        bannerWrapper.addEventListener('touchend', e => {
-            let endX = e.changedTouches[0].screenX;
-            if (startX - endX > 50) goToSlide(currentSlide + 1);
-            if (endX - startX > 50) goToSlide(currentSlide - 1);
-            startAutoSlide();
-        }, {passive: true});
-    </script>
+        bannerSlides.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
 
-    <script>
-        // Script untuk floating chat
-        document.getElementById('floating-chat-btn').addEventListener('click', function() {
-            const options = document.getElementById('chat-options');
-            if (options.style.display === 'none') {
-                options.style.display = 'block';
-            } else {
-                options.style.display = 'none';
-            }
+        bannerSlides.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 40) goToSlide(currentSlide + 1);
+            if (touchEndX > touchStartX + 40) goToSlide(currentSlide - 1);
+        }, { passive: true });
+
+        // Fetch banners after ensuring guest/user session
+        ensureGuestOrUserSession().then(() => {
+            onSnapshot(collection(db, "banners"), (snapshot) => {
+                const banners = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (data.isActive !== false && data.imageUrl) {
+                        banners.push({ id: docSnap.id, ...data });
+                    }
+                });
+                banners.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+                renderBanners(banners);
+            }, () => {
+                renderBanners([]);
+            });
         });
+
+        // Flash Sale Countdown Timer
+        let remainingSeconds = 2 * 3600 + 45 * 60 + 19;
+        setInterval(() => {
+            remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 3 * 3600;
+            const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(remainingSeconds % 60).padStart(2, '0');
+            const elH = document.getElementById('fs-hours');
+            const elM = document.getElementById('fs-mins');
+            const elS = document.getElementById('fs-secs');
+            if (elH) elH.textContent = h;
+            if (elM) elM.textContent = m;
+            if (elS) elS.textContent = s;
+        }, 1000);
     </script>
 </body>
 </html>

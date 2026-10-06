@@ -3,49 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - UmaDigi Store V2</title>
-    <!-- Menghubungkan CSS Global dan Form -->
+    <title>Daftar Akun — UmaDigi Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
-<body>
+<body class="auth-body">
     <div class="auth-container">
-        <div class="auth-card">
-            <h2>Daftar Akun Baru</h2>
-            <p>Mulai belanja produk digital di UmaDigi Store</p>
-            
-            <form id="register-form">
-                <div class="form-group">
-                    <label for="reg-name">Nama Lengkap</label>
-                    <input type="text" id="reg-name" required placeholder="Masukkan nama lengkap">
+        <div class="auth-header">
+            <div class="auth-brand-icon">
+                <img src="../assets/img/logo.png" alt="UmaDigi Store Logo">
+            </div>
+            <h1 class="brand-logo">Daftar UmaDigi Store</h1>
+            <p class="auth-subtitle">Buat akun pelanggan baru dengan mudah</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="fullName">Nama Lengkap</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">badge</span>
+                    <input type="text" id="fullName" name="fullName" placeholder="Nama lengkap Anda" required>
                 </div>
-                <div class="form-group">
-                    <label for="reg-username">Username</label>
-                    <input type="text" id="reg-username" required placeholder="Pilih username">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">person</span>
+                    <input type="text" id="username" name="username" placeholder="Contoh: umaedi_01" required>
                 </div>
-                <div class="form-group">
-                    <label for="reg-email">Email</label>
-                    <input type="email" id="reg-email" required placeholder="Masukkan email">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">mail</span>
+                    <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
                 </div>
-                <div class="form-group">
-                    <label for="reg-password">Password</label>
-                    <input type="password" id="reg-password" required placeholder="Minimal 6 karakter">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">No. WhatsApp Aktif</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">call</span>
+                    <input type="tel" id="phone" name="phone" placeholder="081234567890" required>
                 </div>
-                <div class="form-group">
-                    <label for="reg-confirm">Konfirmasi Password</label>
-                    <input type="password" id="reg-confirm" required placeholder="Ulangi password">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">lock</span>
+                    <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" required minlength="6">
+                    <button type="button" class="btn-icon toggle-password" data-target="password" tabindex="-1">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
                 </div>
-                
-                <div id="reg-error" class="error-message"></div>
-                
-                <button type="submit" class="btn-primary" id="reg-btn">Daftar Sekarang</button>
-            </form>
-            
-            <p class="auth-link">Sudah punya akun? <a href="login.html">Login di sini</a></p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Konfirmasi Password</label>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined input-icon">lock</span>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi password" required minlength="6">
+                    <button type="button" class="btn-icon toggle-password" data-target="confirmPassword" tabindex="-1">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Daftar Sekarang</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Sudah punya akun? <a href="login.html" class="auth-link">Log In di sini</a></p>
         </div>
     </div>
 
-    <!-- Script menggunakan type="module" karena menggunakan Firebase SDK Modular -->
+    <div id="toast-container"></div>
+
+    <script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/auth.js"></script>
 </body>
 </html>

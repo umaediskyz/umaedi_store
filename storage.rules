@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Validasi file gambar
+    function isImageFile() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // Maksimal 5MB
+    function isUnder5MB() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Maksimal 2MB
+    function isUnder2MB() {
+      return request.resource.size < 2 * 1024 * 1024;
+    }
+
+
+    // ==========================================
+    // 1. PRODUCT IMAGES — Hanya admin yang bisa upload
+    // ==========================================
+    match /products/{fileName} {
+      allow read: if true;  // Publik bisa lihat gambar produk
+      allow write: if isAdmin() && isImageFile() && isUnder5MB();
+    }
+
+
+    // ==========================================
+    // 2. BANNER IMAGES — Hanya admin yang bisa upload
+    // ==========================================
+    match /banners/{fileName} {
+      allow read: if true;  // Publik bisa lihat banner
+      allow write: if isAdmin() && isImageFile() && isUnder2MB();
+    }
+
+
+    // ==========================================
+    // 3. PAYMENT RECEIPTS — User upload bukti bayar sendiri
+    // ==========================================
+    match /receipts/{uid}/{fileName} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) && isImageFile() && isUnder2MB();
+    }
+
+
+    // ==========================================
+    // 4. USER AVATARS — User upload avatar sendiri
+    // ==========================================
+    match /avatars/{fileName} {
+      allow read: if true;  // Avatar bisa dilihat publik
+      allow write: if isAuthenticated() && isImageFile() && isUnder2MB();
+    }
+
+
+    // ==========================================
+    // DENY ALL — Blokir path lainnya
+    // ==========================================
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
