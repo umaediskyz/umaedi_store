@@ -28,12 +28,12 @@ const uploadPlaceholder = document.getElementById('upload-placeholder');
 const btnSubmitOrder = document.getElementById('btn-submit-order');
 
 const REKENING_INFO = {
-    "DANA": { number: "0812-3456-7890", holder: "UMAEDI" },
-    "GoPay": { number: "0812-3456-7890", holder: "UMAEDI" },
-    "OVO": { number: "0812-3456-7890", holder: "UMAEDI" },
-    "SeaBank": { number: "9012-3456-7890", holder: "UMAEDI" },
-    "BRI": { number: "1234-01-000000-50-0", holder: "UMAEDI" },
-    "Bank Jago": { number: "1011-2233-4455", holder: "UMAEDI" }
+    "DANA": { number: "083818115136", holder: "UMAEDI" },
+    "GoPay": { number: "083818115136", holder: "UMAEDI" },
+    "OVO": { number: "083818115136", holder: "UMAEDI" },
+    "SeaBank": { number: "901567216652", holder: "UMAEDI" },
+    "Blue Bca": { number: "Ada perbaikan", holder: "UMAEDI" },
+    "Bank Jago": { number: "500180840414", holder: "UMAEDI" }
 };
 
 onAuthStateChanged(auth, async (user) => {
