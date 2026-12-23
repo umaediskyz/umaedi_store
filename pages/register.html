@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/auth.css">
@@ -16,10 +16,10 @@
     <div class="auth-container">
         <div class="auth-header">
             <div class="auth-brand-icon">
-                <img src="../assets/img/logo.png" alt="UmaDigi Store Logo">
+                <img src="../assets/img/logo.png" alt="UmaDigi Store">
             </div>
-            <h1 class="brand-logo">Daftar UmaDigi Store</h1>
-            <p class="auth-subtitle">Buat akun pelanggan baru dengan mudah</p>
+            <h1 class="brand-logo">Daftar Akun Baru</h1>
+            <p class="auth-subtitle">Buat akun UmaDigi Store dalam beberapa langkah</p>
         </div>
 
         <form id="register-form" class="auth-form">
@@ -43,7 +43,7 @@
                 <label for="email">Email</label>
                 <div class="input-wrapper">
                     <span class="material-symbols-outlined input-icon">mail</span>
-                    <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com" required>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@
                 <div class="input-wrapper">
                     <span class="material-symbols-outlined input-icon">lock</span>
                     <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" required minlength="6">
-                    <button type="button" class="btn-icon toggle-password" data-target="password" tabindex="-1">
+                    <button type="button" class="btn-icon toggle-password" data-target="password" tabindex="-1" aria-label="Lihat password">
                         <span class="material-symbols-outlined">visibility</span>
                     </button>
                 </div>
@@ -71,19 +71,23 @@
                 <div class="input-wrapper">
                     <span class="material-symbols-outlined input-icon">lock</span>
                     <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi password" required minlength="6">
-                    <button type="button" class="btn-icon toggle-password" data-target="confirmPassword" tabindex="-1">
+                    <button type="button" class="btn-icon toggle-password" data-target="confirmPassword" tabindex="-1" aria-label="Lihat password">
                         <span class="material-symbols-outlined">visibility</span>
                     </button>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg">Daftar Sekarang</button>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Buat Akun</button>
         </form>
 
         <div class="auth-footer">
-            <p>Sudah punya akun? <a href="login.html" class="auth-link">Log In di sini</a></p>
+            <p>Sudah memiliki akun? <a href="login.html" class="auth-link">Masuk di sini</a></p>
         </div>
     </div>
+
+    <a href="home.html" class="auth-back-link">
+        <span class="material-symbols-outlined" style="font-size:17px;">arrow_back</span> Kembali ke beranda
+    </a>
 
     <div id="toast-container"></div>
 

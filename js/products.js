@@ -90,7 +90,7 @@ window.toggleWishlist = async function (e, productId) {
                 categoryName: product?.categoryName || 'Digital',
                 addedAt: serverTimestamp()
             });
-            showToast("Ditambahkan ke Favorit Saya ❤️", "success");
+            showToast("Ditambahkan ke Favorit Saya", "success");
         }
     } catch (error) {
         console.error("Wishlist error:", error);
@@ -115,29 +115,39 @@ window.handleQuickBuy = function (e, productId) {
     window.location.href = `product-detail.html?id=${productId}&buy=1`;
 };
 
-// Dynamic Category Chips Builder (merges standard + admin's custom categories)
+// Dynamic Category Chips Builder (case-insensitive dedup, prefers capitalized label)
 function renderCategoryChips(container, products) {
     if (!container) return;
-    const categoriesSet = new Set(['Semua']);
+    const categoryMap = new Map();
+    categoryMap.set('semua', 'Semua');
+
     products.forEach(p => {
-        if (p.categoryName && p.categoryName.trim()) {
-            categoriesSet.add(p.categoryName.trim());
+        const raw = (p.categoryName || '').trim();
+        if (!raw) return;
+        const key = raw.toLowerCase();
+        const existing = categoryMap.get(key);
+        const isCapitalized = raw[0] === raw[0].toUpperCase();
+        if (!existing || (isCapitalized && existing[0] !== existing[0].toUpperCase())) {
+            categoryMap.set(key, raw);
         }
     });
 
-    const categories = Array.from(categoriesSet);
-    if (!categories.includes(activeCategory)) {
+    const categories = Array.from(categoryMap.values());
+    const activeKey = activeCategory.toLowerCase();
+    if (!categoryMap.has(activeKey)) {
         activeCategory = 'Semua';
+    } else {
+        activeCategory = categoryMap.get(activeKey);
     }
 
     container.innerHTML = categories.map(cat => `
-        <button type="button" class="chip ${cat === activeCategory ? 'active' : ''}" data-category="${sanitize(cat)}">
+        <button type="button" class="chip ${cat.toLowerCase() === activeCategory.toLowerCase() ? 'active' : ''}" data-category="${sanitize(cat)}">
             ${sanitize(cat)}
         </button>
     `).join('');
 }
 
-// Render Shopee Product Cards
+// Render Product Cards
 function renderProductGrid(products, container) {
     if (!container) return;
     if (products.length === 0) {
@@ -155,42 +165,37 @@ function renderProductGrid(products, container) {
         const seed = product.id.charCodeAt(0) || 7;
         const rating = product.rating ? Number(product.rating).toFixed(1) : (4.8 + (seed % 3) * 0.1).toFixed(1);
         const soldCount = product.soldCount !== undefined ? product.soldCount : ((seed * 11) % 90 + 12);
-        const hasVariants = Array.isArray(product.variants) && product.variants.length > 0;
 
         return `
-        <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+        <article class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
             <div class="product-img-wrapper">
-                <span class="shopee-star-badge">Star+</span>
                 <img src="${product.image || DEFAULT_PRODUCT_IMG}" alt="${sanitize(product.name)}" class="product-img" loading="lazy" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
-                ${product.categoryName ? `<span class="category-badge">${sanitize(product.categoryName)}</span>` : ''}
-                <button type="button" class="wishlist-btn ${isWishlisted ? 'active' : ''}" data-wishlist-id="${product.id}" onclick="window.toggleWishlist(event, '${product.id}')" aria-label="Favorit">
+                <button type="button" class="wishlist-btn ${isWishlisted ? 'active' : ''}" data-wishlist-id="${product.id}" onclick="window.toggleWishlist(event, '${product.id}')" aria-label="Simpan ke Favorit">
                     <span class="material-symbols-outlined">favorite</span>
                 </button>
             </div>
             <div class="product-info">
                 <div>
-                    <h3 class="product-title"><span class="inline-star-tag">Star+</span>${sanitize(product.name)}</h3>
-                    <div class="product-tags-row">
-                        <span class="shopee-tag-free">Proses Instan</span>
-                        ${hasVariants ? `<span class="shopee-tag-cashback">Banyak Varian</span>` : `<span class="shopee-tag-cashback">Original</span>`}
-                    </div>
+                    <div class="product-category-label">${sanitize(product.categoryName || 'Produk Digital')}</div>
+                    <h3 class="product-title">${sanitize(product.name)}</h3>
                 </div>
                 <div>
-                    <div class="product-bottom-row" style="align-items:center;">
+                    <div class="product-bottom-row">
                         <div class="product-price">${formatRp(product.price)}</div>
-                        <button type="button" class="btn btn-primary btn-sm" style="padding:3px 10px; font-size:0.72rem;" onclick="window.handleQuickBuy(event, '${product.id}')">Beli</button>
+                        <button type="button" class="product-quick-buy" onclick="window.handleQuickBuy(event, '${product.id}')">Beli</button>
                     </div>
                     <div class="product-stats">
-                        <span class="rating"><span class="material-symbols-outlined">star</span> ${rating}</span>
-                        <span class="sold">${soldCount} Terjual</span>
+                        <span class="rating"><span class="material-symbols-outlined">star</span>${rating}</span>
+                        <span class="meta-dot">&middot;</span>
+                        <span class="sold">${soldCount} terjual</span>
                     </div>
                 </div>
             </div>
-        </div>`;
+        </article>`;
     }).join('');
 }
 
-// Render Shopee Flash Sale Horizontal Strip
+// Render Limited Offer Horizontal Strip
 function renderFlashSale(products) {
     if (!flashSaleList || !flashSaleSection) return;
     if (products.length === 0) {
@@ -200,9 +205,10 @@ function renderFlashSale(products) {
     flashSaleSection.classList.remove('hidden');
     const flashItems = products.slice(0, 8);
     flashSaleList.innerHTML = flashItems.map((p, idx) => {
+        const seed = p.id.charCodeAt(0) || 7;
         const discount = 15 + ((idx * 7) % 25);
-        const soldPct = Math.min(92, 45 + ((idx * 13) % 45));
-        const soldNum = p.soldCount || (12 + idx * 5);
+        const soldNum = p.soldCount !== undefined ? p.soldCount : ((seed * 11) % 90 + 12);
+        const soldPct = soldNum > 0 ? Math.min(92, Math.max(18, soldNum)) : 12;
         return `
         <a href="product-detail.html?id=${p.id}" class="fs-item">
             <div class="fs-img-wrap">
@@ -210,11 +216,12 @@ function renderFlashSale(products) {
                 <span class="fs-discount-badge">-${discount}%</span>
             </div>
             <div class="fs-info">
+                <div class="fs-name">${sanitize(p.name)}</div>
                 <div class="fs-price">${formatRp(p.price)}</div>
                 <div class="fs-progress">
                     <div class="fs-progress-bar" style="width: ${soldPct}%"></div>
-                    <span class="fs-progress-text">🔥 ${soldNum} Terjual</span>
                 </div>
+                <div class="fs-sold-meta">${soldNum} terjual</div>
             </div>
         </a>`;
     }).join('');
@@ -290,17 +297,19 @@ if (homeProducts || exploreProducts) {
 
 function filterAndRenderHome() {
     if (!homeProducts) return;
-    const filtered = activeCategory === 'Semua'
+    const activeKey = activeCategory.toLowerCase();
+    const filtered = activeKey === 'semua'
         ? currentProducts
-        : currentProducts.filter(p => (p.categoryName || '').trim() === activeCategory);
+        : currentProducts.filter(p => (p.categoryName || '').trim().toLowerCase() === activeKey);
     renderProductGrid(filtered, homeProducts);
 }
 
 function filterAndSortExplore() {
     if (!exploreProducts) return;
-    const filtered = activeCategory === 'Semua'
+    const activeKey = activeCategory.toLowerCase();
+    const filtered = activeKey === 'semua'
         ? [...currentProducts]
-        : currentProducts.filter(p => (p.categoryName || '').trim() === activeCategory);
+        : currentProducts.filter(p => (p.categoryName || '').trim().toLowerCase() === activeKey);
 
     const sortVal = sortSelect ? sortSelect.value : 'newest';
     filtered.sort((a, b) => {
@@ -387,60 +396,53 @@ if (productDetailContainer) {
             <div class="product-detail-layout">
                 <!-- Gallery -->
                 <div class="detail-gallery">
-                    <span class="shopee-star-badge" style="top:12px; font-size:0.75rem; padding:3px 10px;">Star+</span>
                     <img src="${productData.image || DEFAULT_PRODUCT_IMG}" alt="${sanitize(productData.name)}" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
-                    <button type="button" class="wishlist-btn-large ${isWishlisted ? 'active' : ''}" data-wishlist-id="${productData.id}" onclick="window.toggleWishlist(event, '${productData.id}')">
+                    <button type="button" class="wishlist-btn-large ${isWishlisted ? 'active' : ''}" data-wishlist-id="${productData.id}" onclick="window.toggleWishlist(event, '${productData.id}')" aria-label="Simpan ke Favorit">
                         <span class="material-symbols-outlined">favorite</span>
                     </button>
                 </div>
 
                 <!-- Right Column Info -->
                 <div class="detail-info-col">
-                    <!-- Shopee Flash Price Banner -->
+                    <!-- Title & Stats Card -->
+                    <div class="detail-card">
+                        <div class="detail-category-meta">${sanitize(productData.categoryName || 'Produk Digital')}</div>
+                        <h1 class="detail-title">${sanitize(productData.name)}</h1>
+                        <div class="detail-stats-row">
+                            <div class="detail-stat-item">
+                                <span class="material-symbols-outlined">star</span>
+                                <strong>${rating}</strong>/5.0
+                            </div>
+                            <span class="detail-stat-sep">&middot;</span>
+                            <div class="detail-stat-item">
+                                <strong>${soldCount}</strong> terjual
+                            </div>
+                            <span class="detail-stat-sep">&middot;</span>
+                            <div class="detail-stat-item" style="color:var(--secondary);">
+                                <span class="material-symbols-outlined" style="color:var(--secondary);">verified</span>
+                                Original
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Block -->
                     <div class="shopee-price-banner">
                         <div>
                             <div class="shopee-price-main" id="detail-main-price">${formatRp(productData.price)}</div>
                             <div class="shopee-price-sub">${formatRp(oldPrice)}</div>
                         </div>
                         <div class="shopee-flash-tag">
-                            <span class="material-symbols-outlined" style="font-size:16px;">bolt</span>
                             HARGA SPESIAL
                         </div>
                     </div>
 
-                    <!-- Title & Rating Card -->
-                    <div class="detail-card">
-                        <div style="margin-bottom:6px;">
-                            <span class="badge badge-primary">${sanitize(productData.categoryName || 'Produk Digital')}</span>
-                        </div>
-                        <h1 class="detail-title">
-                            <span class="inline-star-tag" style="font-size:0.7rem; padding:1px 6px;">Star+</span>
-                            ${sanitize(productData.name)}
-                        </h1>
-                        <div class="detail-stats-row">
-                            <div class="detail-stat-item">
-                                <span class="material-symbols-outlined">star</span>
-                                <strong>${rating}</strong>/5.0
-                            </div>
-                            <span>|</span>
-                            <div class="detail-stat-item">
-                                <strong>${soldCount}</strong> Terjual
-                            </div>
-                            <span>|</span>
-                            <div class="detail-stat-item" style="color:var(--secondary);">
-                                <span class="material-symbols-outlined" style="color:var(--secondary);">verified</span>
-                                100% Original
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Clickable Variant / Form Row (Shopee Style) -->
+                    <!-- Variant / Form Selector Row -->
                     ${(hasVariants || hasForms) ? `
                     <div class="shopee-select-row" onclick="window.handleActionTrigger('cart')">
                         <div class="shopee-select-left">
-                            <span class="material-symbols-outlined" style="color:var(--primary);">tune</span>
+                            <span class="material-symbols-outlined" style="color:var(--text-secondary);">tune</span>
                             <div>
-                                <div>Pilih ${hasVariants ? `Varian (${sanitize(variantSummaryNames)})` : 'Data Pesanan'}</div>
+                                <div>Pilih ${hasVariants ? `varian (${sanitize(variantSummaryNames)})` : 'data pesanan'}</div>
                                 ${hasForms ? `<div style="font-size:0.74rem; color:var(--text-muted); font-weight:400;">Form: ${sanitize(formSummaryNames)}</div>` : ''}
                             </div>
                         </div>
@@ -448,42 +450,54 @@ if (productDetailContainer) {
                     </div>
                     ` : ''}
 
-                    <!-- Shopee Guarantee Strip -->
+                    <!-- Inline Desktop / Fixed Mobile Action Bar -->
+                    <div class="shopee-bottom-action-bar">
+                        <a href="chat.html" class="action-btn-teal">
+                            <span class="material-symbols-outlined">chat_bubble_outline</span>
+                            <span>Chat</span>
+                        </a>
+                        <button type="button" class="action-btn-cart" onclick="window.handleActionTrigger('cart')">
+                            <span class="material-symbols-outlined" style="font-size:19px;">add_shopping_cart</span>
+                            <span>Keranjang</span>
+                        </button>
+                        <button type="button" class="action-btn-buy" onclick="window.handleActionTrigger('buy')">
+                            Beli Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Guarantee Strip -->
                     <div class="guarantee-strip">
                         <div class="g-item">
                             <span class="material-symbols-outlined">verified_user</span>
-                            Garansi Resmi UmaDigi
+                            Garansi layanan UmaDigi
                         </div>
                         <div class="g-item">
                             <span class="material-symbols-outlined">bolt</span>
-                            Proses Cepat & Instan
+                            Proses cepat
                         </div>
                         <div class="g-item">
                             <span class="material-symbols-outlined">support_agent</span>
-                            Full Support Admin
+                            Dukungan admin
                         </div>
                     </div>
 
-                    <!-- Shopee Store Info Card -->
+                    <!-- Store Info Card -->
                     <div class="seller-card">
                         <div class="seller-left">
-                            <div class="seller-avatar" style="background:#FFFFFF; border:1px solid var(--border); padding:3px;">
-                                <img src="../assets/img/logo.png" alt="UmaDigi Logo" style="width:100%; height:100%; border-radius:50%; object-fit:contain;">
-                                <span class="seller-mall-tag">Star+</span>
+                            <div class="seller-avatar">
+                                <img src="../assets/img/logo.png" alt="UmaDigi" style="width:100%; height:100%; object-fit:contain;">
                             </div>
                             <div>
                                 <div class="seller-name">UmaDigi Official Store</div>
                                 <div class="seller-status">
-                                    <span style="width:7px;height:7px;border-radius:50%;background:var(--secondary);display:inline-block;"></span>
-                                    Online · Respon Cepat
+                                    <span style="width:6px;height:6px;border-radius:50%;background:var(--secondary);display:inline-block;"></span>
+                                    Online &middot; Respon cepat
                                 </div>
                             </div>
                         </div>
-                        <div style="display:flex; gap:6px;">
-                            <a href="chat.html" class="btn btn-outline btn-sm">
-                                <span class="material-symbols-outlined" style="font-size:16px;">chat</span> Chat
-                            </a>
-                            <a href="explore.html" class="btn btn-ghost btn-sm">Kunjungi Toko</a>
+                        <div style="display:flex; gap:8px;">
+                            <a href="chat.html" class="btn btn-outline btn-sm">Chat</a>
+                            <a href="explore.html" class="btn btn-ghost btn-sm">Katalog</a>
                         </div>
                     </div>
 
@@ -493,21 +507,6 @@ if (productDetailContainer) {
                         <div class="desc-content">${sanitize(productData.description || 'Produk original berkualitas dari UmaDigi Store.')}</div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Shopee Fixed Bottom Action Bar -->
-            <div class="shopee-bottom-action-bar">
-                <a href="chat.html" class="action-btn-teal">
-                    <span class="material-symbols-outlined">chat</span>
-                    <span>Chat</span>
-                </a>
-                <button type="button" class="action-btn-cart" onclick="window.handleActionTrigger('cart')">
-                    <span class="material-symbols-outlined">add_shopping_cart</span>
-                    <span>+ Keranjang</span>
-                </button>
-                <button type="button" class="action-btn-buy" onclick="window.handleActionTrigger('buy')">
-                    Beli Sekarang
-                </button>
             </div>
         `;
     }
@@ -741,7 +740,7 @@ if (productDetailContainer) {
             if (pendingActionType === 'buy') {
                 window.location.href = 'checkout.html';
             } else {
-                showToast("Berhasil dimasukkan ke Keranjang! 🛒", "success");
+                showToast("Berhasil dimasukkan ke keranjang", "success");
             }
         } catch (error) {
             console.error("Cart error:", error);

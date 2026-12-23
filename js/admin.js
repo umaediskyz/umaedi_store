@@ -465,7 +465,7 @@ function setupModals() {
 
             const content = document.getElementById("order-detail-content");
             content.innerHTML = `
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; background:#EFF6FF; border:1px solid #DBEAFE; padding:12px; border-radius:8px; margin-bottom:14px;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; background:var(--surface-muted); border:1px solid var(--border); padding:14px; border-radius:var(--radius-sm); margin-bottom:14px;">
                     <div>
                         <p style="font-size:0.76rem; color:var(--text-muted);">Informasi Pembeli</p>
                         <p><strong>${sanitize(order.customerName || 'Pelanggan')}</strong></p>

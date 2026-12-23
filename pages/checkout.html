@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/checkout.css">
@@ -15,10 +15,10 @@
 <body>
     <header class="top-header">
         <div class="header-left">
-            <button class="btn-icon" onclick="history.back()">
+            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
                 <span class="material-symbols-outlined">arrow_back</span>
             </button>
-            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
             <h1 class="header-title">Checkout</h1>
         </div>
     </header>
@@ -32,10 +32,9 @@
         <form id="checkout-form" class="checkout-form hidden">
             <!-- Left Column -->
             <div class="checkout-details">
-                <!-- Shopee Envelope Striped Buyer Info Card -->
                 <div class="shopee-address-card">
-                    <h3 style="font-size:0.9rem; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:6px; margin-bottom:10px;">
-                        <span class="material-symbols-outlined" style="font-size:19px;">contact_mail</span>
+                    <h3 style="font-size:0.86rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--divider);">
+                        <span class="material-symbols-outlined" style="font-size:18px; color:var(--text-secondary);">contact_mail</span>
                         Informasi Kontak Pembeli
                     </h3>
                     <div class="form-group">
@@ -46,13 +45,12 @@
                         <label>Email Penerima</label>
                         <input type="email" id="customer-email" class="form-control" readonly>
                     </div>
-                    <div class="form-group" style="margin-bottom:4px;">
+                    <div class="form-group" style="margin-bottom:0;">
                         <label>No. WhatsApp Aktif <span class="text-danger">*</span></label>
                         <input type="tel" id="customer-phone" class="form-control" placeholder="Contoh: 081234567890" required>
                     </div>
                 </div>
 
-                <!-- Store Items List -->
                 <div class="checkout-section">
                     <h3>
                         <span class="material-symbols-outlined">storefront</span>
@@ -63,13 +61,12 @@
                     </div>
                 </div>
 
-                <!-- Buyer Notes -->
                 <div class="checkout-section">
                     <h3>
                         <span class="material-symbols-outlined">edit_note</span>
-                        Pesan untuk Penjual (Opsional)
+                        Catatan untuk Penjual (Opsional)
                     </h3>
-                    <textarea id="order-notes" class="form-control" rows="2" placeholder="Tinggalkan pesan atau instruksi tambahan untuk Admin..."></textarea>
+                    <textarea id="order-notes" class="form-control" rows="2" placeholder="Tambahkan catatan atau instruksi khusus bila diperlukan..."></textarea>
                 </div>
             </div>
 
@@ -103,39 +100,37 @@
                             <input type="file" id="payment-proof" accept="image/*" required>
                             <div class="upload-placeholder" id="upload-placeholder">
                                 <span class="material-symbols-outlined">add_photo_alternate</span>
-                                <span style="font-weight:600; color:var(--primary);">Klik untuk Upload Bukti Transfer</span>
-                                <span style="font-size:0.74rem; color:var(--text-muted);">Mendukung JPG, PNG, Screenshot (Otomatis Kompres)</span>
+                                <span style="font-weight:600; color:var(--text);">Pilih foto atau tangkapan layar bukti transfer</span>
+                                <span style="font-size:0.74rem; color:var(--text-muted);">Format JPG, PNG, WEBP (dikompres otomatis)</span>
                             </div>
                             <img id="payment-preview" class="image-preview hidden" alt="Preview Bukti">
                         </div>
                     </div>
                 </div>
 
-                <!-- Rincian Pembayaran -->
                 <div class="checkout-section">
                     <h3>
                         <span class="material-symbols-outlined">receipt_long</span>
                         Rincian Pembayaran
                     </h3>
                     <div class="summary-row">
-                        <span>Subtotal untuk Produk</span>
+                        <span>Subtotal produk</span>
                         <span id="subtotal-display">Rp0</span>
                     </div>
                     <div class="summary-row">
-                        <span>Biaya Layanan & Pengiriman</span>
-                        <span style="color:var(--secondary); font-weight:600;">GRATIS</span>
+                        <span>Biaya layanan & pengiriman</span>
+                        <span style="color:var(--secondary); font-weight:600;">Gratis</span>
                     </div>
                     <div class="summary-row total">
-                        <span>Total Pembayaran</span>
+                        <span>Total pembayaran</span>
                         <span id="order-total-display">Rp0</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Sticky Shopee Bottom Place Order Bar -->
             <div class="shopee-checkout-bar">
                 <div class="checkout-bar-info">
-                    <span class="checkout-bar-label">Total Pembayaran</span>
+                    <span class="checkout-bar-label">Total pembayaran</span>
                     <span class="checkout-bar-total" id="bottom-total-display">Rp0</span>
                 </div>
                 <button type="submit" id="btn-submit-order" class="btn btn-primary btn-submit">Buat Pesanan</button>

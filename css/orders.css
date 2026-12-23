@@ -1,5 +1,5 @@
 /* =====================================================
-   UmaDigi Store — Shopee Orders ("Pesanan Saya") Styles
+   UmaDigi Store — Orders ("Pesanan Saya") Styles
    ===================================================== */
 
 .status-tabs-container {
@@ -7,10 +7,10 @@
     top: var(--header-height);
     background: #FFFFFF;
     z-index: 150;
-    border-bottom: 1px solid var(--border);
-    margin: -8px -12px 12px -12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
     padding: 0 8px;
-    box-shadow: var(--shadow-xs);
 }
 
 .status-tabs {
@@ -23,75 +23,85 @@
 .status-tabs .tab-btn {
     flex: 1;
     min-width: max-content;
-    padding: 12px 14px;
+    padding: 13px 16px;
     background: transparent;
     border: none;
-    border-bottom: 2.5px solid transparent;
+    border-bottom: 2px solid transparent;
     font-size: 0.84rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     cursor: pointer;
     transition: var(--transition);
 }
+.status-tabs .tab-btn:hover {
+    color: var(--text);
+}
 .status-tabs .tab-btn.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-    font-weight: 700;
+    color: var(--text);
+    border-bottom-color: var(--ink);
+    font-weight: 600;
 }
 
 .orders-list-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
-/* Shopee Order Card */
+/* Order Card */
 .order-card {
     background: #FFFFFF;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
     overflow: hidden;
-    box-shadow: var(--shadow-xs);
 }
 
 .order-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 12px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--divider);
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .order-store-info {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
-    font-weight: 700;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
     color: var(--text);
 }
 
+.order-id-tag {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
 .order-items-container {
-    padding: 6px 12px;
+    padding: 6px 16px;
 }
 
 .order-item-row {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 8px 0;
+    gap: 12px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--divider);
 }
 .order-item-row:last-child { border-bottom: none; }
 
 .order-item-thumb {
-    width: 66px;
-    height: 66px;
-    border-radius: var(--radius-xs);
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
     object-fit: cover;
     border: 1px solid var(--border);
-    background: #F8F8F8;
+    background: var(--surface-muted);
     flex-shrink: 0;
 }
 
@@ -101,8 +111,8 @@
 }
 
 .order-item-name {
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: 0.86rem;
+    font-weight: 600;
     color: var(--text);
     line-height: 1.35;
     margin-bottom: 3px;
@@ -118,37 +128,42 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--text-secondary);
-    margin-top: 4px;
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
 }
 
 .order-card-footer {
-    padding: 10px 12px;
-    background: #FFFDFB;
+    padding: 12px 16px;
+    background: var(--surface-hover);
     border-top: 1px solid var(--divider);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .order-total-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 .order-date-text {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 .order-total-price {
     font-size: 1rem;
-    font-weight: 800;
-    color: var(--primary);
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
 }
 
 .order-actions-row {
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 8px;
 }

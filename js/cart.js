@@ -73,8 +73,7 @@ function renderCartGroup() {
     groupEl.className = 'cart-store-group';
     groupEl.innerHTML = `
         <div class="cart-store-header">
-            <img src="../assets/img/logo.png" alt="UmaDigi" style="width:22px;height:22px;border-radius:5px;">
-            <span class="inline-star-tag" style="background:var(--primary);color:#fff;font-size:0.65rem;padding:1px 5px;border-radius:2px;">Star+</span>
+            <img src="../assets/img/logo.png" alt="UmaDigi" style="width:20px;height:20px;object-fit:contain;">
             <span>UmaDigi Official Store</span>
         </div>
         <div class="cart-store-items"></div>

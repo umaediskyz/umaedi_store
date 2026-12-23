@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/cart.css">
@@ -15,15 +15,21 @@
 <body>
     <header class="top-header">
         <div class="header-left">
-            <button class="btn-icon" onclick="history.back()">
+            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
                 <span class="material-symbols-outlined">arrow_back</span>
             </button>
-            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
-            <h1 class="header-title">Keranjang Saya (<span id="cart-item-count">0</span>)</h1>
+            <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
+            <h1 class="header-title">Keranjang (<span id="cart-item-count">0</span>)</h1>
         </div>
+        <nav class="desktop-nav" aria-label="Navigasi Utama">
+            <a href="home.html" class="desktop-nav-link">Beranda</a>
+            <a href="explore.html" class="desktop-nav-link">Katalog</a>
+            <a href="orders.html" class="desktop-nav-link">Pesanan</a>
+            <a href="wishlist.html" class="desktop-nav-link">Favorit</a>
+        </nav>
         <div class="header-right">
-            <a href="chat.html" class="btn-icon">
-                <span class="material-symbols-outlined">chat</span>
+            <a href="chat.html" class="btn-icon" title="Chat Admin">
+                <span class="material-symbols-outlined">chat_bubble_outline</span>
                 <span class="cart-badge-count chat-badge-count" style="display:none;"></span>
             </a>
         </div>
@@ -35,37 +41,37 @@
         </div>
     </main>
 
-    <!-- Sticky Shopee Bottom Checkout Bar -->
+    <!-- Sticky Bottom Checkout Bar -->
     <div class="cart-summary" id="cart-summary">
         <div class="summary-left">
             <label class="checkbox-container">
                 <input type="checkbox" id="select-all" checked>
-                <span>Semua</span>
+                <span>Pilih semua</span>
             </label>
             <div class="total-info">
-                <span class="total-label">Total Pembayaran</span>
+                <span class="total-label">Total pembayaran</span>
                 <span class="total-price" id="cart-total-price">Rp0</span>
             </div>
         </div>
         <button id="checkout-btn" class="btn btn-primary" disabled>Checkout (0)</button>
     </div>
 
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
         <a href="home.html" class="nav-item">
             <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Katalog</span>
         </a>
         <a href="orders.html" class="nav-item">
             <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
         <a href="cart.html" class="nav-item active">
-            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="material-symbols-outlined">shopping_bag</span><span>Keranjang</span>
             <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Saya</span>
+            <span class="material-symbols-outlined">person</span><span>Akun</span>
         </a>
     </nav>
 

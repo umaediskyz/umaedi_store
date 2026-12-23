@@ -3,40 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UmaDigi Store — Belanja Produk Digital & Kreatif</title>
+    <title>UmaDigi Store — Produk Digital & Kreatif</title>
+    <meta name="description" content="Belanja produk digital, preset, template, dan koleksi resmi UmaDigi Store dengan proses cepat dan garansi layanan.">
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
-    <!-- Shopee Sticky Header with UmaDigi Logo & Embedded Search Bar -->
+    <!-- Top Header -->
     <header class="top-header">
         <a href="home.html" class="header-brand" title="UmaDigi Store">
-            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
-            <span>UmaDigi</span>
+            <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
+            <span class="brand-wordmark">UmaDigi <span class="brand-wordmark-sub">Store</span></span>
         </a>
+
+        <nav class="desktop-nav" aria-label="Navigasi Utama">
+            <a href="home.html" class="desktop-nav-link active">Beranda</a>
+            <a href="explore.html" class="desktop-nav-link">Katalog</a>
+            <a href="orders.html" class="desktop-nav-link">Pesanan</a>
+            <a href="wishlist.html" class="desktop-nav-link">Favorit</a>
+        </nav>
+
         <a href="search.html" class="shopee-search-bar" aria-label="Cari di UmaDigi Store">
             <span class="material-symbols-outlined">search</span>
-            <span class="search-placeholder">Cari produk digital, preset, template...</span>
+            <span class="search-placeholder">Cari produk, preset, template...</span>
         </a>
+
         <div class="header-right">
-            <a href="cart.html" class="btn-icon" aria-label="Keranjang">
-                <span class="material-symbols-outlined">shopping_cart</span>
+            <a href="cart.html" class="btn-icon" aria-label="Keranjang" title="Keranjang">
+                <span class="material-symbols-outlined">shopping_bag</span>
                 <span class="cart-badge-count"></span>
             </a>
-            <a href="chat.html" class="btn-icon" aria-label="Chat">
-                <span class="material-symbols-outlined">chat</span>
+            <a href="chat.html" class="btn-icon" aria-label="Chat Admin" title="Chat Admin">
+                <span class="material-symbols-outlined">chat_bubble_outline</span>
                 <span class="cart-badge-count chat-badge-count" style="display:none;"></span>
             </a>
-            <a href="notifications.html" class="btn-icon" aria-label="Notifikasi">
+            <a href="notifications.html" class="btn-icon" aria-label="Notifikasi" title="Notifikasi">
                 <span class="material-symbols-outlined">notifications</span>
                 <span class="cart-badge-count notif-badge-count" id="notif-badge" style="display:none;"></span>
             </a>
-            <a href="admin.html" class="btn-icon" data-admin-access style="display: none;" title="Seller Centre / Admin">
+            <a href="profile.html" class="btn-icon header-account-btn" aria-label="Akun Saya" title="Akun Saya">
+                <span class="material-symbols-outlined">person</span>
+            </a>
+            <a href="admin.html" class="btn-icon" data-admin-access style="display: none;" title="Seller Centre">
                 <span class="material-symbols-outlined">storefront</span>
             </a>
         </div>
@@ -44,50 +57,65 @@
 
     <main class="page-content">
         <!-- Banner Carousel -->
-        <section class="banner-wrapper" id="banner-wrapper">
+        <section class="banner-wrapper" id="banner-wrapper" aria-label="Banner Promosi">
             <div class="banner-slides" id="banner-slides"></div>
+            <button type="button" class="banner-nav-btn prev" id="banner-prev" aria-label="Banner sebelumnya">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button type="button" class="banner-nav-btn next" id="banner-next" aria-label="Banner berikutnya">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
             <div class="banner-dots" id="banner-dots"></div>
         </section>
 
-        <!-- Shopee Wallet / Feature Strip -->
-        <section class="shopee-wallet-bar">
+        <!-- Service Highlights Strip -->
+        <section class="shopee-wallet-bar" aria-label="Keunggulan Layanan">
             <div class="wallet-item">
-                <div class="wallet-icon orange"><span class="material-symbols-outlined">bolt</span></div>
-                <span class="wallet-title">Proses Instan</span>
-                <span class="wallet-sub">Kirim Cepat</span>
+                <div class="wallet-icon"><span class="material-symbols-outlined">bolt</span></div>
+                <div class="wallet-copy">
+                    <span class="wallet-title">Proses Cepat</span>
+                    <span class="wallet-sub">Pengiriman instan</span>
+                </div>
             </div>
             <div class="wallet-item">
-                <div class="wallet-icon teal"><span class="material-symbols-outlined">verified</span></div>
-                <span class="wallet-title">100% Original</span>
-                <span class="wallet-sub">Bergaransi</span>
+                <div class="wallet-icon"><span class="material-symbols-outlined">verified</span></div>
+                <div class="wallet-copy">
+                    <span class="wallet-title">Produk Original</span>
+                    <span class="wallet-sub">Kualitas terjamin</span>
+                </div>
             </div>
             <div class="wallet-item">
-                <div class="wallet-icon gold"><span class="material-symbols-outlined">local_offer</span></div>
-                <span class="wallet-title">Harga Termurah</span>
-                <span class="wallet-sub">Promo Tiap Hari</span>
+                <div class="wallet-icon"><span class="material-symbols-outlined">payments</span></div>
+                <div class="wallet-copy">
+                    <span class="wallet-title">Pembayaran Lengkap</span>
+                    <span class="wallet-sub">QRIS, e-wallet & bank</span>
+                </div>
             </div>
             <div class="wallet-item">
-                <div class="wallet-icon blue"><span class="material-symbols-outlined">support_agent</span></div>
-                <span class="wallet-title">Support 24/7</span>
-                <span class="wallet-sub">Siap Bantu</span>
+                <div class="wallet-icon"><span class="material-symbols-outlined">support_agent</span></div>
+                <div class="wallet-copy">
+                    <span class="wallet-title">Bantuan Admin</span>
+                    <span class="wallet-sub">Respon setiap hari</span>
+                </div>
             </div>
         </section>
 
-        <!-- Shopee Flash Sale Section -->
+        <!-- Limited Offer Section -->
         <section class="flash-sale-card" id="flash-sale-section">
             <div class="flash-sale-header">
                 <div class="flash-sale-brand">
-                    <span class="flash-sale-title">
-                        <span class="material-symbols-outlined">bolt</span>FLASH SALE
-                    </span>
-                    <div class="countdown-timer">
+                    <h2 class="flash-sale-title">
+                        <span class="material-symbols-outlined">local_fire_department</span>Penawaran Terbatas
+                    </h2>
+                    <div class="countdown-timer" aria-label="Sisa waktu promo">
+                        <span>Berakhir dalam</span>
                         <span class="timer-box" id="fs-hours">02</span>:
                         <span class="timer-box" id="fs-mins">45</span>:
                         <span class="timer-box" id="fs-secs">19</span>
                     </div>
                 </div>
-                <a href="explore.html" style="font-size: 0.78rem; font-weight: 600; color: var(--primary); display:flex; align-items:center;">
-                    Lihat Semua <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+                <a href="explore.html" class="flash-sale-see-all">
+                    Lihat semua <span class="material-symbols-outlined" style="font-size:17px;">chevron_right</span>
                 </a>
             </div>
             <div class="flash-sale-scroll" id="flash-sale-list">
@@ -95,10 +123,10 @@
             </div>
         </section>
 
-        <!-- Shopee Rekomendasi Section -->
+        <!-- Product Catalog Section -->
         <section class="featured-products-section">
             <div class="rekomendasi-sticky-bar">
-                <div class="rekomendasi-title">Rekomendasi Pilihan</div>
+                <h1 class="rekomendasi-title">Katalog Pilihan</h1>
                 <div class="chips-container" id="home-category-chips">
                     <button class="chip active" data-category="Semua">Semua</button>
                 </div>
@@ -110,28 +138,76 @@
 
         <!-- Floating Chat Button -->
         <a href="chat.html" class="fab-chat">
-            <span class="material-symbols-outlined">support_agent</span>
+            <span class="material-symbols-outlined">chat_bubble_outline</span>
             <span>Chat Admin</span>
         </a>
     </main>
 
-    <!-- Shopee Bottom Navigation -->
-    <nav class="bottom-nav">
+    <!-- Store Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">
+                    <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
+                    <span>UmaDigi Store</span>
+                </div>
+                <p class="footer-desc">
+                    Toko produk digital, preset editing, template kreatif, dan merchandise pilihan dengan proses pemesanan yang cepat, aman, dan transparan.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Belanja</h4>
+                <div class="footer-links">
+                    <a href="home.html">Beranda</a>
+                    <a href="explore.html">Semua Kategori</a>
+                    <a href="search.html">Cari Produk</a>
+                    <a href="wishlist.html">Favorit Saya</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan</h4>
+                <div class="footer-links">
+                    <a href="orders.html">Cek Status Pesanan</a>
+                    <a href="cart.html">Keranjang Belanja</a>
+                    <a href="chat.html">Hubungi Admin</a>
+                    <a href="profile.html">Akun Saya</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Metode Pembayaran</h4>
+                <div class="footer-payment-tags">
+                    <span class="footer-pay-tag">QRIS</span>
+                    <span class="footer-pay-tag">DANA</span>
+                    <span class="footer-pay-tag">GoPay</span>
+                    <span class="footer-pay-tag">OVO</span>
+                    <span class="footer-pay-tag">SeaBank</span>
+                    <span class="footer-pay-tag">Bank Jago</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 UmaDigi Store. Seluruh hak cipta dilindungi.</span>
+            <span>Layanan pelanggan tersedia melalui Chat Admin</span>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
         <a href="home.html" class="nav-item active">
             <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Katalog</span>
         </a>
         <a href="orders.html" class="nav-item">
             <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
         <a href="cart.html" class="nav-item">
-            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="material-symbols-outlined">shopping_bag</span><span>Keranjang</span>
             <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Saya</span>
+            <span class="material-symbols-outlined">person</span><span>Akun</span>
         </a>
     </nav>
 
@@ -144,15 +220,24 @@
 
         const bannerSlides = document.getElementById('banner-slides');
         const bannerDots = document.getElementById('banner-dots');
+        const bannerPrev = document.getElementById('banner-prev');
+        const bannerNext = document.getElementById('banner-next');
 
         const DEFAULT_BANNERS = [
             {
-                title: "Promo Spesial UmaDigi Store — Diskon Produk Digital & Kreatif!",
-                imageUrl: "../assets/img/umadigi-hero.png"
+                title: "Koleksi Terbatas UmaDigi Store",
+                imageUrl: "../assets/img/limited-valerie-banner.png",
+                isArtwork: true
             },
             {
-                title: "Koleksi Eksklusif & Merchandise Pilihan Terbaik",
-                imageUrl: "../assets/img/pmjkt48.png"
+                title: "Produk Digital & Preset Kreatif",
+                imageUrl: "../assets/img/digital-products-banner.png",
+                isArtwork: true
+            },
+            {
+                title: "Akses Private Message JKT48",
+                imageUrl: "../assets/img/pm-jkt48-access-banner.png",
+                isArtwork: true
             }
         ];
 
@@ -167,10 +252,11 @@
 
             bannerSlides.innerHTML = slidesData.map((b, i) => `
                 <div class="banner-slide" style="transform: translateX(${i * 100}%)">
-                    <img src="${b.imageUrl || '../assets/img/umadigi-hero.png'}" alt="${sanitize(b.title || 'Promo')}" onerror="this.src='../assets/img/umadigi-hero.png'">
-                    <div class="banner-overlay">
-                        <div class="banner-caption">${sanitize(b.title || '')}</div>
-                    </div>
+                    <img src="${b.imageUrl || '../assets/img/limited-valerie-banner.png'}" alt="${sanitize(b.title || 'Promo')}" onerror="this.src='../assets/img/limited-valerie-banner.png'">
+                    ${b.title ? `
+                    <div class="banner-overlay subtle-overlay">
+                        <div class="banner-caption">${sanitize(b.title)}</div>
+                    </div>` : ''}
                 </div>
             `).join('');
 
@@ -183,6 +269,9 @@
                     goToSlide(Number(e.currentTarget.dataset.index));
                 });
             });
+
+            if (bannerPrev) bannerPrev.style.display = slidesData.length > 1 ? '' : 'none';
+            if (bannerNext) bannerNext.style.display = slidesData.length > 1 ? '' : 'none';
 
             startAutoSlide();
         }
@@ -206,9 +295,12 @@
         function startAutoSlide() {
             clearInterval(slideInterval);
             if (slidesData.length > 1) {
-                slideInterval = setInterval(() => goToSlide(currentSlide + 1), 4000);
+                slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
             }
         }
+
+        bannerPrev?.addEventListener('click', () => goToSlide(currentSlide - 1));
+        bannerNext?.addEventListener('click', () => goToSlide(currentSlide + 1));
 
         bannerSlides.addEventListener('touchstart', e => {
             touchStartX = e.changedTouches[0].screenX;
@@ -220,7 +312,6 @@
             if (touchEndX > touchStartX + 40) goToSlide(currentSlide - 1);
         }, { passive: true });
 
-        // Fetch banners after ensuring guest/user session
         ensureGuestOrUserSession().then(() => {
             onSnapshot(collection(db, "banners"), (snapshot) => {
                 const banners = [];
@@ -237,7 +328,6 @@
             });
         });
 
-        // Flash Sale Countdown Timer
         let remainingSeconds = 2 * 3600 + 45 * 60 + 19;
         setInterval(() => {
             remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 3 * 3600;

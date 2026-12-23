@@ -121,10 +121,9 @@ function renderOrders() {
         orderEl.innerHTML = `
             <div class="order-card-header">
                 <div class="order-store-info">
-                    <img src="../assets/img/logo.png" alt="UmaDigi" style="width:20px;height:20px;border-radius:4px;">
-                    <span class="inline-star-tag" style="background:var(--primary);color:#fff;font-size:0.62rem;padding:1px 5px;border-radius:2px;">Star+</span>
+                    <img src="../assets/img/logo.png" alt="UmaDigi" style="width:18px;height:18px;object-fit:contain;">
                     <span>UmaDigi Official Store</span>
-                    <span style="color:var(--text-muted); font-weight:400;">#${shortId}</span>
+                    <span class="order-id-tag">#${shortId}</span>
                 </div>
                 <div>${badgeHtml}</div>
             </div>
@@ -133,9 +132,9 @@ function renderOrders() {
             </div>
             <div class="order-card-footer">
                 <div class="order-total-row">
-                    <span class="order-date-text">${dateStr} · ${sanitize(order.paymentMethod || 'Transfer')}</span>
+                    <span class="order-date-text">${dateStr} &middot; ${sanitize(order.paymentMethod || 'Transfer')}</span>
                     <div>
-                        <span style="font-size:0.78rem; color:var(--text-secondary);">Total Pesanan: </span>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">Total: </span>
                         <span class="order-total-price">${formatRp(order.total)}</span>
                     </div>
                 </div>
@@ -158,35 +157,35 @@ function openOrderDetailModal(order) {
     const items = Array.isArray(order.items) ? order.items : [];
 
     orderModalBody.innerHTML = `
-        <div style="background:#EFF6FF; border:1px solid #DBEAFE; padding:10px 12px; border-radius:6px; margin-bottom:12px;">
+        <div style="background:var(--surface-muted); border:1px solid var(--border); padding:12px 14px; border-radius:var(--radius-sm); margin-bottom:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <strong>No. Pesanan: #${shortId}</strong>
+                <strong class="tabular-nums">No. Pesanan #${shortId}</strong>
                 ${getStatusBadge(order.orderStatus)}
             </div>
-            <div style="font-size:0.78rem; color:var(--text-secondary);">Waktu Pemesanan: ${formatDate(order.createdAt)}</div>
-            <div style="font-size:0.78rem; color:var(--text-secondary);">Metode Pembayaran: <strong>${sanitize(order.paymentMethod || '-')}</strong></div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">Waktu pemesanan: ${formatDate(order.createdAt)}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">Metode pembayaran: <strong>${sanitize(order.paymentMethod || '-')}</strong></div>
             ${order.notes ? `<div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Catatan: "${sanitize(order.notes)}"</div>` : ''}
         </div>
 
-        <h4 style="font-size:0.84rem; margin-bottom:8px;">Produk Dipesan</h4>
-        <div style="border:1px solid var(--border); border-radius:6px; padding:8px; margin-bottom:12px;">
+        <h4 style="font-size:0.82rem; font-weight:700; margin-bottom:8px;">Produk Dipesan</h4>
+        <div style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:14px;">
             ${items.map(i => {
                 const vStr = formatVariantsText(i.selectedVariants);
                 const fArr = normalizeCustomFormsData(i.customForms);
                 return `
-                <div style="display:flex; gap:10px; padding:6px 0; border-bottom:1px solid var(--divider);">
-                    <img src="${i.image || DEFAULT_PRODUCT_IMG}" style="width:48px;height:48px;border-radius:4px;object-fit:cover;" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
+                <div style="display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--divider);">
+                    <img src="${i.image || DEFAULT_PRODUCT_IMG}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;border:1px solid var(--border);" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
                     <div style="flex:1;">
                         <div style="font-weight:600;">${sanitize(i.name)}</div>
                         ${vStr ? `<div style="font-size:0.74rem; color:var(--text-secondary);">Varian: ${sanitize(vStr)}</div>` : ''}
                         ${fArr.length ? `<div style="font-size:0.74rem; color:var(--text-muted);">${fArr.map(f => `${sanitize(f.label)}: ${sanitize(f.value)}`).join(' · ')}</div>` : ''}
-                        <div style="font-size:0.78rem; color:var(--primary); font-weight:700;">${i.quantity} x ${formatRp(i.price)}</div>
+                        <div style="font-size:0.78rem; color:var(--text); font-weight:600;" class="tabular-nums">${i.quantity} &times; ${formatRp(i.price)}</div>
                     </div>
                 </div>`;
             }).join('')}
-            <div style="display:flex; justify-content:space-between; padding-top:8px; font-weight:800; font-size:0.95rem;">
+            <div style="display:flex; justify-content:space-between; padding-top:10px; font-weight:700; font-size:0.95rem;" class="tabular-nums">
                 <span>Total Pembayaran</span>
-                <span style="color:var(--primary);">${formatRp(order.total)}</span>
+                <span>${formatRp(order.total)}</span>
             </div>
         </div>
 

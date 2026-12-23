@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../css/chat.css">
@@ -15,13 +15,13 @@
 <body class="chat-page">
     <header class="top-header">
         <div class="header-left">
-            <button class="btn-icon" onclick="history.back()">
+            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
                 <span class="material-symbols-outlined">arrow_back</span>
             </button>
-            <img src="../assets/img/logo.png" alt="UmaDigi Logo" class="brand-logo-img">
+            <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
             <div class="chat-header-info">
                 <h1 class="header-title">UmaDigi Official Store</h1>
-                <span class="online-status"><span class="status-dot"></span> Online · Fast Respon</span>
+                <span class="online-status"><span class="status-dot"></span> Online &middot; Respon cepat</span>
             </div>
         </div>
         <div class="header-right">
@@ -33,20 +33,19 @@
 
     <main class="chat-container">
         <div id="chat-box" class="messages-area">
-            <div class="greeting-message">Halo! Selamat datang di UmaDigi Official Store. Ada yang bisa kami bantu? 😊</div>
+            <div class="greeting-message">Halo, selamat datang di UmaDigi Official Store. Ada yang bisa kami bantu?</div>
         </div>
     </main>
 
-    <!-- Shopee Quick Message Chips -->
     <div class="chat-quick-bar" id="chat-quick-bar">
         <button type="button" class="quick-msg-chip" data-msg="Halo Admin, apakah produk ini ready?">Apakah produk ready?</button>
-        <button type="button" class="quick-msg-chip" data-msg="Halo Admin, mohon bantu cek status pesanan saya ya.">Cek pesanan saya</button>
-        <button type="button" class="quick-msg-chip" data-msg="Berapa lama proses pengiriman produk digitalnya?">Berapa lama prosesnya?</button>
+        <button type="button" class="quick-msg-chip" data-msg="Halo Admin, mohon bantu cek status pesanan saya.">Cek pesanan saya</button>
+        <button type="button" class="quick-msg-chip" data-msg="Berapa lama estimasi proses pengiriman produk digitalnya?">Estimasi proses</button>
     </div>
 
     <div class="chat-input-area">
         <form id="chat-form">
-            <input type="text" id="chat-input" placeholder="Ketik pesan ke Admin..." autocomplete="off">
+            <input type="text" id="chat-input" placeholder="Tulis pesan untuk Admin..." autocomplete="off">
             <button type="submit" class="btn-send" aria-label="Kirim">
                 <span class="material-symbols-outlined">send</span>
             </button>

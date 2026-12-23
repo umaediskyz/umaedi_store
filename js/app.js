@@ -24,10 +24,10 @@ if (isRoot) {
     window.location.replace(`${getBaseUrl()}/home.html`);
 }
 
-// Activate Bottom Nav Item
+// Activate Mobile & Desktop Nav Item
 const activateNav = () => {
     const filename = currentPath.split('/').pop().split('?')[0] || 'home.html';
-    document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+    document.querySelectorAll('.bottom-nav .nav-item, .desktop-nav .desktop-nav-link').forEach(item => {
         const href = item.getAttribute('href');
         if (href && href.includes(filename)) {
             item.classList.add('active');
@@ -205,7 +205,7 @@ function ensureAuthPopupModal() {
 
         try {
             const cred = await signInWithEmailAndPassword(auth, email, password);
-            showToast('Berhasil masuk ke UmaDigi Store! 🎉', 'success');
+            showToast('Berhasil masuk ke UmaDigi Store', 'success');
             loginForm.reset();
             const cb = pendingAuthCallback;
             pendingAuthCallback = null;
@@ -272,7 +272,7 @@ function ensureAuthPopupModal() {
             });
 
             window.__isRegistering = false;
-            showToast('Akun berhasil dibuat! Selamat berbelanja 🎉', 'success');
+            showToast('Akun berhasil dibuat. Selamat berbelanja', 'success');
             regForm.reset();
             const cb = pendingAuthCallback;
             pendingAuthCallback = null;

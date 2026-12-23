@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
             profileEmail.textContent = "Belum masuk ke akun UmaDigi Store";
             profileRole.textContent = "TAMU";
             profileJoined.textContent = "Klik Masuk / Daftar";
-            profileAvatar.src = "https://ui-avatars.com/api/?name=U&background=EFF6FF&color=2563EB&bold=true";
+            profileAvatar.src = "https://ui-avatars.com/api/?name=U&background=F3F3EF&color=141413&bold=true";
             if (btnLogout) {
                 btnLogout.innerHTML = '<span class="material-symbols-outlined">login</span> Masuk / Daftar Akun';
             }
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 profileEmail.textContent = data.email || user.email || "";
 
                 const isAdmin = data.role === 'admin' || data.isAdmin === true;
-                profileRole.textContent = isAdmin ? "ADMIN / SELLER" : "MEMBER SHOPEE";
+                profileRole.textContent = isAdmin ? "ADMIN / SELLER" : "MEMBER";
                 profileRole.classList.toggle("admin-badge", isAdmin);
 
                 if (data.createdAt) {
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (data.photoURL) {
                     profileAvatar.src = data.photoURL;
                 } else {
-                    profileAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'U')}&background=EFF6FF&color=2563EB&bold=true`;
+                    profileAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'U')}&background=F3F3EF&color=141413&bold=true`;
                 }
             }
         } catch (error) {

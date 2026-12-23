@@ -45,8 +45,8 @@ function renderWishlist(items) {
             <div class="empty-state" style="grid-column: 1 / -1;">
                 <span class="material-symbols-outlined">favorite</span>
                 <h3>Belum Ada Produk Favorit</h3>
-                <p>Klik ikon hati ❤️ pada produk untuk menyimpannya di halaman ini.</p>
-                <a href="explore.html" class="btn btn-primary btn-sm">Cari Produk</a>
+                <p>Klik ikon hati pada produk untuk menyimpannya di halaman ini.</p>
+                <a href="explore.html" class="btn btn-primary btn-sm">Jelajahi Katalog</a>
             </div>
         `;
         return;
@@ -55,19 +55,21 @@ function renderWishlist(items) {
     wishlistContainer.innerHTML = items.map(item => {
         const pid = item.productId || item.id;
         return `
-        <div class="product-card" onclick="window.location.href='product-detail.html?id=${pid}'">
+        <article class="product-card" onclick="window.location.href='product-detail.html?id=${pid}'">
             <div class="product-img-wrapper">
-                <span class="shopee-star-badge">Star+</span>
                 <img src="${item.image || DEFAULT_PRODUCT_IMG}" alt="${sanitize(item.name)}" class="product-img" onerror="this.src='${DEFAULT_PRODUCT_IMG}'">
                 <button type="button" class="wishlist-btn active" onclick="window.removeWishlistItem(event, '${pid}')" title="Hapus dari Favorit">
                     <span class="material-symbols-outlined">favorite</span>
                 </button>
             </div>
             <div class="product-info">
-                <h3 class="product-title"><span class="inline-star-tag">Star+</span>${sanitize(item.name)}</h3>
+                <div>
+                    <div class="product-category-label">${sanitize(item.categoryName || 'Produk Digital')}</div>
+                    <h3 class="product-title">${sanitize(item.name)}</h3>
+                </div>
                 <div class="product-price">${formatRp(item.price)}</div>
             </div>
-        </div>`;
+        </article>`;
     }).join('');
 }
 

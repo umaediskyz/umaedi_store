@@ -7,51 +7,55 @@
     <link rel="icon" type="image/png" href="../assets/img/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
     <style>
         .notification-card {
             background: #FFFFFF;
             border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 13px 14px;
-            margin-bottom: 8px;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 10px;
             display: flex;
-            gap: 12px;
+            gap: 14px;
             cursor: pointer;
             transition: var(--transition);
         }
-        .notification-card:hover { border-color: var(--primary); }
+        .notification-card:hover { border-color: var(--border-hover); }
         .notification-card.unread {
-            background: #EFF6FF;
-            border-left: 3.5px solid var(--primary);
+            background: var(--primary-light);
+            border-left: 3px solid var(--primary);
         }
         .notif-icon {
             width: 38px;
             height: 38px;
-            border-radius: 50%;
+            border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            background: var(--primary-light);
+            background: var(--surface-muted);
+            color: var(--text);
+        }
+        .notification-card.unread .notif-icon {
+            background: #FFFFFF;
             color: var(--primary);
         }
         .notif-title {
-            font-weight: 700;
-            font-size: 0.86rem;
+            font-weight: 600;
+            font-size: 0.88rem;
             color: var(--text);
             margin-bottom: 3px;
         }
         .notif-message {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
-            line-height: 1.4;
+            line-height: 1.45;
             margin-bottom: 5px;
         }
         .notif-time {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
     </style>
@@ -59,7 +63,7 @@
 <body>
     <header class="top-header">
         <div class="header-left">
-            <button class="btn-icon" onclick="history.back()">
+            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
                 <span class="material-symbols-outlined">arrow_back</span>
             </button>
             <h1 class="header-title">Notifikasi</h1>
@@ -71,26 +75,26 @@
         </div>
     </header>
 
-    <main class="page-content">
+    <main class="page-content" style="max-width: 780px;">
         <div id="notifications-list"></div>
     </main>
 
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
         <a href="home.html" class="nav-item">
             <span class="material-symbols-outlined">home</span><span>Beranda</span>
         </a>
         <a href="explore.html" class="nav-item">
-            <span class="material-symbols-outlined">grid_view</span><span>Kategori</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Katalog</span>
         </a>
         <a href="orders.html" class="nav-item">
             <span class="material-symbols-outlined">receipt_long</span><span>Pesanan</span>
         </a>
         <a href="cart.html" class="nav-item">
-            <span class="material-symbols-outlined">shopping_cart</span><span>Keranjang</span>
+            <span class="material-symbols-outlined">shopping_bag</span><span>Keranjang</span>
             <span class="cart-badge-count"></span>
         </a>
         <a href="profile.html" class="nav-item">
-            <span class="material-symbols-outlined">person</span><span>Saya</span>
+            <span class="material-symbols-outlined">person</span><span>Akun</span>
         </a>
     </nav>
 
@@ -118,7 +122,7 @@
                     <div class="empty-state">
                         <span class="material-symbols-outlined">notifications</span>
                         <h3>Notifikasi Saya</h3>
-                        <p>Silakan masuk ke akun Anda untuk melihat notifikasi pesanan & promo.</p>
+                        <p>Silakan masuk ke akun Anda untuk melihat pembaruan pesanan dan informasi toko.</p>
                         <button type="button" class="btn btn-primary" onclick="window.openAuthModal('login')">Masuk / Daftar Akun</button>
                     </div>
                 `;
@@ -130,7 +134,7 @@
             switch (type) {
                 case 'order': return 'shopping_bag';
                 case 'shipping': return 'local_shipping';
-                case 'chat': return 'chat';
+                case 'chat': return 'chat_bubble_outline';
                 default: return 'notifications';
             }
         }
@@ -145,7 +149,7 @@
                         <div class="empty-state">
                             <span class="material-symbols-outlined">notifications</span>
                             <h3>Belum Ada Notifikasi</h3>
-                            <p>Update status pesanan & promo akan muncul di sini.</p>
+                            <p>Pembaruan status pesanan dan informasi promo akan muncul di sini.</p>
                         </div>
                     `;
                     return;

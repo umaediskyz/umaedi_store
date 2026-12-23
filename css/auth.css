@@ -1,52 +1,48 @@
 /* =========================================
-   Shopee-Style Auth Pages (Login & Register)
+   UmaDigi Store — Auth Pages (Login & Register)
    ========================================= */
 
 .auth-body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #3B82F6 100%);
+    background: var(--bg);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px 14px;
+    padding: 28px 16px;
 }
 
 .auth-container {
     width: 100%;
-    max-width: 410px;
+    max-width: 420px;
     background: #FFFFFF;
-    border-radius: 8px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
-    animation: authSlideIn 0.3s ease;
+    animation: authSlideIn 0.25s ease;
 }
 
 @keyframes authSlideIn {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 .auth-header {
-    background: #EFF6FF;
-    padding: 24px 24px 18px;
+    background: #FFFFFF;
+    padding: 28px 28px 12px;
     text-align: center;
-    border-bottom: 1px solid #DBEAFE;
 }
 
 .auth-brand-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 14px;
-    background: #FFFFFF;
-    color: var(--primary);
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 10px;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
-    border: 1px solid #DBEAFE;
-    padding: 5px;
     overflow: hidden;
 }
 .auth-brand-icon img {
@@ -54,25 +50,22 @@
     height: 100%;
     object-fit: contain;
 }
-.auth-brand-icon .material-symbols-outlined {
-    font-size: 30px;
-}
 
 .brand-logo {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -0.02em;
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
 }
 
 .auth-subtitle {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: 0.84rem;
+    color: var(--text-muted);
     margin-top: 4px;
 }
 
 .auth-form {
-    padding: 22px 24px 16px;
+    padding: 18px 28px 22px;
 }
 
 .auth-form .form-group {
@@ -82,7 +75,7 @@
 .auth-form label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-secondary);
+    color: var(--text);
     margin-bottom: 5px;
     display: block;
 }
@@ -96,17 +89,17 @@
 .input-wrapper .input-icon {
     position: absolute;
     left: 12px;
-    color: #999999;
-    font-size: 20px;
+    color: var(--text-muted);
+    font-size: 18px;
     pointer-events: none;
 }
 
 .input-wrapper input {
     width: 100%;
-    padding: 11px 40px 11px 40px;
+    padding: 10px 40px 10px 38px;
     border: 1px solid var(--border);
-    border-radius: 4px;
-    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
     color: var(--text);
     background: #FFFFFF;
     transition: var(--transition);
@@ -114,16 +107,16 @@
 }
 
 .input-wrapper input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.07);
 }
 
 .input-wrapper .toggle-password {
     position: absolute;
     right: 4px;
-    color: #888888;
-    width: 34px;
-    height: 34px;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
 }
 
 .form-options {
@@ -135,17 +128,31 @@
 .auth-link {
     color: var(--primary);
     font-weight: 600;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
 }
 .auth-link:hover {
     text-decoration: underline;
 }
 
 .auth-footer {
-    padding: 14px 24px 20px;
+    padding: 16px 28px 20px;
     text-align: center;
     border-top: 1px solid var(--divider);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-secondary);
-    background: #FAFAFA;
+    background: var(--surface-hover);
+}
+
+.auth-back-link {
+    margin-top: 18px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition);
+}
+.auth-back-link:hover {
+    color: var(--text);
 }

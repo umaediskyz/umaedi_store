@@ -1,20 +1,24 @@
 /* =====================================================
-   UmaDigi Store — Shopee Home & Explore Styles
+   UmaDigi Store — Home & Explore Styles
    ===================================================== */
 
 /* Banner Carousel */
 .banner-wrapper {
     position: relative;
     width: 100%;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    background: #DBEAFE;
-    aspect-ratio: 21 / 9;
-    box-shadow: var(--shadow-xs);
-    margin-bottom: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    aspect-ratio: 2.8 / 1;
+    margin-bottom: 16px;
 }
-@media (max-width: 600px) {
-    .banner-wrapper { aspect-ratio: 16 / 7.5; }
+
+@media (max-width: 720px) {
+    .banner-wrapper {
+        aspect-ratio: 16 / 7.5;
+        margin-bottom: 12px;
+    }
 }
 
 .banner-slides {
@@ -28,7 +32,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .banner-slide img {
@@ -40,172 +44,289 @@
 .banner-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 55%);
+    background: linear-gradient(to top, rgba(20, 20, 19, 0.52) 0%, transparent 45%);
     display: flex;
     align-items: flex-end;
-    padding: 12px 14px;
+    padding: 16px 20px;
     color: #FFFFFF;
+    pointer-events: none;
+}
+
+.banner-overlay.subtle-overlay {
+    background: transparent;
+    padding: 12px 16px;
 }
 
 .banner-caption {
-    font-size: 0.88rem;
-    font-weight: 700;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 60%;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.banner-overlay.subtle-overlay .banner-caption {
+    background: rgba(20, 20, 19, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 6px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-shadow: none;
+}
+
+@media (max-width: 640px) {
+    .banner-overlay.subtle-overlay .banner-caption {
+        display: none;
+    }
+}
+
+.banner-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    opacity: 0;
+}
+
+.banner-wrapper:hover .banner-nav-btn {
+    opacity: 1;
+}
+
+.banner-nav-btn:hover {
+    background: #FFFFFF;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.banner-nav-btn.prev { left: 12px; }
+.banner-nav-btn.next { right: 12px; }
+
+@media (min-width: 768px) {
+    .banner-nav-btn { display: inline-flex; }
 }
 
 .banner-dots {
     position: absolute;
-    bottom: 8px;
-    right: 12px;
+    bottom: 12px;
+    right: 16px;
     display: flex;
-    gap: 5px;
+    gap: 6px;
     z-index: 5;
 }
 
 .dot {
     width: 7px;
     height: 7px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-.dot.active {
-    width: 18px;
     border-radius: 99px;
-    background: var(--primary);
-    border: 1px solid #FFFFFF;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: all 0.22s ease;
+    border: 1px solid rgba(20, 20, 19, 0.15);
 }
 
-/* Shopee Info / Wallet Strip */
+.dot.active {
+    width: 22px;
+    background: #FFFFFF;
+}
+
+/* Store Value Strip (Restrained Monochrome Hairline Bar) */
 .shopee-wallet-bar {
     background: #FFFFFF;
-    border-radius: var(--radius-sm);
-    padding: 10px 8px;
-    margin-bottom: 10px;
+    border-radius: var(--radius-md);
+    padding: 14px 12px;
+    margin-bottom: 20px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    box-shadow: var(--shadow-xs);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
     border: 1px solid var(--border);
+}
+
+@media (min-width: 720px) {
+    .shopee-wallet-bar {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 16px 20px;
+        gap: 0;
+    }
 }
 
 .wallet-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 3px;
-    padding: 2px 4px;
-    border-right: 1px solid var(--divider);
+    gap: 11px;
+    padding: 2px 6px;
+    text-align: left;
 }
-.wallet-item:last-child { border-right: none; }
+
+@media (min-width: 720px) {
+    .wallet-item {
+        justify-content: center;
+        padding: 2px 14px;
+        border-right: 1px solid var(--divider);
+    }
+    .wallet-item:last-child {
+        border-right: none;
+    }
+}
 
 .wallet-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    background: var(--surface-muted);
+    color: var(--ink);
+    flex-shrink: 0;
 }
-.wallet-icon.orange { background: #EFF6FF; color: var(--primary); }
-.wallet-icon.teal { background: #E6F9F6; color: var(--secondary); }
-.wallet-icon.gold { background: #FFF8E1; color: #F59E0B; }
-.wallet-icon.blue { background: #EBF5FF; color: #2563EB; }
+
+.wallet-icon .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.wallet-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
 
 .wallet-title {
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--text);
-    line-height: 1.2;
-}
-.wallet-sub {
-    font-size: 0.62rem;
-    color: var(--text-muted);
-    line-height: 1.1;
+    line-height: 1.25;
 }
 
-/* Shopee Category Box & Chips */
+.wallet-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.25;
+}
+
+/* Category Box & Chips */
 .category-section-card {
     background: #FFFFFF;
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 10px;
-    box-shadow: var(--shadow-xs);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
 }
 
 .category-section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-}
-.category-section-title {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    margin-bottom: 12px;
 }
 
-/* Shopee Flash Sale Section */
+.category-section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Limited Offer / Flash Sale Section */
 .flash-sale-card {
     background: #FFFFFF;
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow-xs);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+}
+
+@media (min-width: 960px) {
+    .flash-sale-card {
+        padding: 20px 22px;
+    }
 }
 
 .flash-sale-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
 }
 
 .flash-sale-brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .flash-sale-title {
     font-size: 1rem;
-    font-weight: 900;
-    color: var(--primary);
-    font-style: italic;
+    font-weight: 700;
+    color: var(--text);
     letter-spacing: -0.02em;
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
 }
+
 .flash-sale-title .material-symbols-outlined {
-    font-size: 20px;
+    font-size: 18px;
+    color: var(--danger);
     font-variation-settings: 'FILL' 1;
 }
 
-.countdown-timer {
-    display: flex;
+.flash-sale-see-all {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.flash-sale-see-all:hover {
+    color: var(--text);
+}
+
+.countdown-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-box {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 3px 6px;
+    border-radius: var(--radius-xs);
+    min-width: 24px;
+    text-align: center;
     font-size: 0.72rem;
     font-weight: 700;
-}
-.timer-box {
-    background: #222222;
-    color: #FFFFFF;
-    padding: 2px 5px;
-    border-radius: 3px;
-    min-width: 22px;
-    text-align: center;
 }
 
 .flash-sale-scroll {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: none;
@@ -213,134 +334,199 @@
 .flash-sale-scroll::-webkit-scrollbar { display: none; }
 
 .fs-item {
-    min-width: 128px;
-    max-width: 128px;
+    min-width: 152px;
+    max-width: 152px;
     background: #FFFFFF;
-    border: 1px solid var(--divider);
-    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
     transition: var(--transition);
 }
+
+@media (min-width: 960px) {
+    .fs-item {
+        min-width: 176px;
+        max-width: 176px;
+    }
+}
+
 .fs-item:hover {
-    border-color: var(--primary);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-sm);
     transform: translateY(-2px);
 }
+
 .fs-img-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #F8F8F8;
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--divider);
+    overflow: hidden;
 }
+
 .fs-img-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-.fs-discount-badge {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #FFE97A;
-    color: var(--primary);
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 2px 5px;
-    border-radius: 0 0 0 4px;
-}
-.fs-info {
-    padding: 8px 6px;
-    text-align: center;
-}
-.fs-price {
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: var(--primary);
-    margin-bottom: 5px;
-}
-.fs-progress {
-    position: relative;
-    height: 14px;
-    background: #93C5FD;
-    border-radius: 99px;
-    overflow: hidden;
-}
-.fs-progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #1E40AF, #2563EB, #3B82F6);
-    border-radius: 99px;
-}
-.fs-progress-text {
-    position: absolute;
-    inset: 0;
-    font-size: 0.58rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    transition: transform 0.3s ease;
 }
 
-/* Shopee Sticky Rekomendasi Header */
+.fs-item:hover .fs-img-wrap img {
+    transform: scale(1.03);
+}
+
+.fs-discount-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.fs-info {
+    padding: 10px;
+}
+
+.fs-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.fs-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fs-progress {
+    position: relative;
+    height: 4px;
+    background: var(--bg-secondary);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.fs-progress-bar {
+    height: 100%;
+    background: var(--danger);
+    border-radius: 99px;
+}
+
+.fs-sold-meta {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Catalog / Recommendations Header */
 .rekomendasi-sticky-bar {
     position: sticky;
     top: var(--header-height);
-    background: #FFFFFF;
+    background: var(--bg);
     z-index: 90;
-    padding: 10px 12px 6px;
-    margin-bottom: 10px;
-    border-bottom: 2px solid var(--primary);
-    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
-    box-shadow: var(--shadow-xs);
+    padding: 14px 0 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
+
+@media (min-width: 960px) {
+    .rekomendasi-sticky-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        margin-bottom: 18px;
+    }
+}
+
 .rekomendasi-title {
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-align: center;
-    margin-bottom: 8px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
 }
 
 /* Explore Sort Select */
 .sort-select {
-    padding: 6px 10px;
-    border-radius: var(--radius-xs);
-    border: 1px solid rgba(255,255,255,0.4);
-    background: rgba(255,255,255,0.95);
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: #FFFFFF;
     color: var(--text);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.sort-select:hover, .sort-select:focus {
+    border-color: var(--border-hover);
 }
 
-/* Floating Chat Button (Shopee Live Chat Bubble) */
+/* Floating Support Button (Compact circle on mobile, pill on desktop) */
 .fab-chat {
     position: fixed;
-    bottom: calc(var(--bottom-nav-height) + 16px);
+    bottom: calc(var(--bottom-nav-height) + 14px);
     right: 14px;
-    background: var(--primary);
+    background: var(--ink);
     color: #FFFFFF;
+    width: 44px;
     height: 44px;
-    padding: 0 14px;
+    padding: 0;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 7px;
     font-size: 0.8rem;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
     z-index: 150;
     transition: var(--transition);
 }
+
+.fab-chat span:not(.material-symbols-outlined) {
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .fab-chat {
+        bottom: 24px;
+        right: 24px;
+        width: auto;
+        height: 42px;
+        padding: 0 16px;
+    }
+    .fab-chat span:not(.material-symbols-outlined) {
+        display: inline;
+    }
+}
+
 .fab-chat:hover {
-    background: var(--primary-hover);
+    background: var(--ink-hover);
     transform: translateY(-2px);
 }
+
 .fab-chat .material-symbols-outlined {
-    font-size: 20px;
+    font-size: 19px;
 }

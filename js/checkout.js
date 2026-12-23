@@ -246,7 +246,7 @@ checkoutForm.addEventListener('submit', async (e) => {
         // Create in-app notification for customer
         try {
             await addDoc(collection(db, `notifications/${currentUser.uid}/items`), {
-                title: 'Pesanan Berhasil Dibuat 🎉',
+                title: 'Pesanan Berhasil Dibuat',
                 message: `Pesanan #${orderDocRef.id.substring(0, 8).toUpperCase()} sebesar ${formatRp(orderTotal)} sedang diverifikasi oleh Admin.`,
                 type: 'order',
                 link: 'orders.html',

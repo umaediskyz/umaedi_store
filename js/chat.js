@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         onSnapshot(q, (snapshot) => {
             if (snapshot.empty) {
-                chatBox.innerHTML = `<div class="greeting-message">Halo! Selamat datang di UmaDigi Official Store. Ada yang bisa kami bantu? 😊</div>`;
+                chatBox.innerHTML = `<div class="greeting-message">Halo, selamat datang di UmaDigi Official Store. Ada yang bisa kami bantu?</div>`;
                 return;
             }
 
