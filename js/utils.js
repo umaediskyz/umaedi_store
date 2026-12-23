@@ -217,7 +217,7 @@ export function normalizeCustomFormsData(customForms) {
 /**
  * Default fallback image SVG data URI so broken images NEVER occur
  */
-export const DEFAULT_PRODUCT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23F3F3EF'/%3E%3Crect x='148' y='146' width='104' height='76' rx='6' fill='none' stroke='%23B8B8AE' stroke-width='4'/%3E%3Ccircle cx='178' cy='172' r='8' fill='%23B8B8AE'/%3E%3Cpath d='M152 214l30-24 22 18 18-14 26 20' fill='none' stroke='%23B8B8AE' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='200' y='254' font-family='sans-serif' font-size='14' font-weight='600' fill='%2376766E' text-anchor='middle'%3EUmaDigi Store%3C/text%3E%3C/svg%3E";
+export const DEFAULT_PRODUCT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23EEF5FC'/%3E%3Crect x='148' y='146' width='104' height='76' rx='8' fill='none' stroke='%238AB4DE' stroke-width='4'/%3E%3Ccircle cx='178' cy='172' r='8' fill='%238AB4DE'/%3E%3Cpath d='M152 214l30-24 22 18 18-14 26 20' fill='none' stroke='%238AB4DE' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='200' y='254' font-family='sans-serif' font-size='14' font-weight='600' fill='%231458A6' text-anchor='middle'%3EUmaDigi Store%3C/text%3E%3C/svg%3E";
 
 /**
  * Create toast container if it doesn't exist

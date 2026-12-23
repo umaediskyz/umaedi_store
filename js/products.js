@@ -452,7 +452,7 @@ if (productDetailContainer) {
 
                     <!-- Inline Desktop / Fixed Mobile Action Bar -->
                     <div class="shopee-bottom-action-bar">
-                        <a href="chat.html" class="action-btn-teal">
+                        <a href="chat.html?productId=${productData.id}" class="action-btn-teal">
                             <span class="material-symbols-outlined">chat_bubble_outline</span>
                             <span>Chat</span>
                         </a>

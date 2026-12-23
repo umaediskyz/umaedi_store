@@ -4,7 +4,9 @@
 
 .auth-body {
     min-height: 100vh;
-    background: var(--bg);
+    background: linear-gradient(125deg, #08274F 0%, #0E4182 32%, #0E79A8 68%, #0E4182 100%);
+    background-size: 240% 240%;
+    animation: oceanFlow 14s ease-in-out infinite;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -16,9 +18,9 @@
     width: 100%;
     max-width: 420px;
     background: #FFFFFF;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 24px 60px rgba(5, 20, 45, 0.34);
     overflow: hidden;
     animation: authSlideIn 0.25s ease;
 }
@@ -29,9 +31,10 @@
 }
 
 .auth-header {
-    background: #FFFFFF;
-    padding: 28px 28px 12px;
+    background: var(--accent-gradient-soft);
+    padding: 28px 28px 18px;
     text-align: center;
+    border-bottom: 1px solid var(--primary-border);
 }
 
 .auth-brand-icon {
@@ -147,12 +150,12 @@
     margin-top: 18px;
     font-size: 0.82rem;
     font-weight: 500;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.82);
     display: inline-flex;
     align-items: center;
     gap: 4px;
     transition: var(--transition);
 }
 .auth-back-link:hover {
-    color: var(--text);
+    color: #FFFFFF;
 }

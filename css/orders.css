@@ -34,12 +34,12 @@
     transition: var(--transition);
 }
 .status-tabs .tab-btn:hover {
-    color: var(--text);
+    color: var(--primary);
 }
 .status-tabs .tab-btn.active {
-    color: var(--text);
-    border-bottom-color: var(--ink);
-    font-weight: 600;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 700;
 }
 
 .orders-list-container {

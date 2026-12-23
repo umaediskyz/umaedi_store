@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/chat.css">
     <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
@@ -22,7 +23,7 @@
             <h1 class="header-title">Chat Pelanggan <span class="admin-brand-badge">Live CS</span></h1>
         </div>
         <div class="header-right">
-            <a href="admin.html" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#FFFFFF;">Dashboard</a>
+            <a href="admin.html" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#FFFFFF;">Dashboard</a>
         </div>
     </header>
 
@@ -31,43 +32,98 @@
         <p>Memuat percakapan pelanggan...</p>
     </div>
 
-    <main id="admin-dashboard-content" class="page-content-no-nav hidden">
+    <main id="admin-dashboard-content" class="page-content-no-nav hidden" style="padding-bottom:16px;">
         <div class="admin-chat-wrapper" id="admin-chat-wrapper">
+            <!-- Left Panel: Inbox -->
             <aside class="chat-sidebar">
                 <div class="chat-sidebar-header">
-                    <h3>Kotak Masuk Pelanggan</h3>
+                    <h3>
+                        <span>Kotak Masuk</span>
+                        <span id="inbox-total-count" style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">0 chat</span>
+                    </h3>
+                    <div class="inbox-search-wrap">
+                        <span class="material-symbols-outlined">search</span>
+                        <input type="text" id="inbox-search" placeholder="Cari pelanggan atau pesan...">
+                    </div>
+                    <div class="inbox-filter-tabs">
+                        <button type="button" class="inbox-filter-btn active" data-inbox-filter="all">Semua</button>
+                        <button type="button" class="inbox-filter-btn" data-inbox-filter="unread">
+                            Belum Dibaca <span class="inbox-unread-pill" id="inbox-unread-count" style="display:none;">0</span>
+                        </button>
+                    </div>
                 </div>
                 <div id="chat-list" class="chat-list"></div>
             </aside>
 
+            <!-- Right Panel: Active Conversation -->
             <section class="chat-main">
                 <div id="active-chat-header" class="chat-main-header hidden">
-                    <button type="button" class="btn-icon" id="btn-back-to-list" title="Daftar Chat">
-                        <span class="material-symbols-outlined">arrow_back</span>
-                    </button>
-                    <div class="chat-avatar" id="active-chat-avatar" style="width:34px;height:34px;font-size:0.82rem;">U</div>
-                    <div>
-                        <h3 id="active-chat-name" style="font-size:0.88rem; font-weight:600;">Nama Pelanggan</h3>
-                        <span id="active-chat-email" style="font-size:0.72rem; color:var(--text-muted);"></span>
+                    <div class="chat-main-header-left">
+                        <button type="button" class="btn-icon" id="btn-back-to-list" title="Daftar Chat" aria-label="Daftar Chat">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <div class="chat-avatar" id="active-chat-avatar" style="width:36px;height:36px;font-size:0.84rem;">U</div>
+                        <div style="min-width:0;">
+                            <h3 id="active-chat-name" style="font-size:0.9rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Nama Pelanggan</h3>
+                            <span id="active-chat-status" style="font-size:0.72rem; color:var(--text-muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+                        </div>
+                    </div>
+                    <div class="chat-main-header-actions">
+                        <button type="button" class="btn-icon" id="btn-copy-customer-email" title="Salin email pelanggan" aria-label="Salin email">
+                            <span class="material-symbols-outlined">content_copy</span>
+                        </button>
                     </div>
                 </div>
 
                 <div id="chat-box" class="chat-box hidden"></div>
 
+                <!-- Pending Reply / Image Preview Bar -->
+                <div class="chat-preview-bar" id="admin-preview-bar">
+                    <div class="chat-preview-content" id="admin-preview-content"></div>
+                    <button type="button" class="btn-icon" id="btn-admin-clear-preview" style="width:28px;height:28px;" aria-label="Batal">
+                        <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+                    </button>
+                </div>
+
+                <!-- Quick Reply Templates -->
+                <div class="admin-templates-bar hidden" id="admin-templates-bar">
+                    <button type="button" class="admin-template-chip" data-tpl="Halo kak, produk yang ditanyakan ready ya. Silakan langsung checkout!">Produk ready</button>
+                    <button type="button" class="admin-template-chip" data-tpl="Terima kasih sudah memesan. Pesanan kakak sedang kami proses ya.">Sedang diproses</button>
+                    <button type="button" class="admin-template-chip" data-tpl="Pesanan kakak sudah selesai dikirim. Mohon dicek dan kabari jika ada kendala.">Pesanan selesai</button>
+                    <button type="button" class="admin-template-chip" data-tpl="Mohon bantu kirimkan tangkapan layar bukti transfer agar kami bisa verifikasi lebih cepat.">Minta bukti bayar</button>
+                    <button type="button" class="admin-template-chip" data-tpl="Baik kak, ada hal lain yang bisa kami bantu?">Tutup / Bantuan lain</button>
+                </div>
+
+                <input type="file" id="admin-chat-image-file" accept="image/*" style="display:none;">
+
                 <div id="chat-input-area" class="admin-chat-input-bar hidden">
-                    <input type="text" id="chat-input" placeholder="Ketik balasan untuk pelanggan..." autocomplete="off">
-                    <button type="button" class="btn btn-primary" id="btn-send" style="border-radius:99px; padding:0 16px;">
-                        <span class="material-symbols-outlined" style="font-size:18px;">send</span>
+                    <button type="button" class="chat-attach-btn" id="btn-admin-attach-image" title="Kirim foto / screenshot" aria-label="Lampirkan gambar">
+                        <span class="material-symbols-outlined">image</span>
+                    </button>
+                    <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ketik balasan (Enter kirim, Shift+Enter baris baru)..."></textarea>
+                    <button type="button" class="btn-send" id="btn-send" aria-label="Kirim balasan">
+                        <span class="material-symbols-outlined">send</span>
                     </button>
                 </div>
 
                 <div id="chat-placeholder" class="chat-placeholder">
-                    <span class="material-symbols-outlined" style="font-size: 48px; opacity:0.35;">forum</span>
-                    <p>Pilih pelanggan di sebelah kiri untuk membalas pesan.</p>
+                    <span class="material-symbols-outlined">forum</span>
+                    <div>
+                        <strong style="display:block; color:var(--text); margin-bottom:4px;">Pilih percakapan pelanggan</strong>
+                        <p style="font-size:0.82rem;">Balas pesan, lihat produk/pesanan yang dilampirkan, atau gunakan template balasan cepat.</p>
+                    </div>
                 </div>
             </section>
         </div>
     </main>
+
+    <!-- Lightbox Preview -->
+    <div class="lightbox-overlay" id="admin-chat-lightbox">
+        <button type="button" class="lightbox-close" id="btn-admin-close-lightbox" aria-label="Tutup gambar">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <img id="admin-lightbox-img" src="" alt="Lampiran gambar">
+    </div>
 
     <script type="module" src="../js/app.js"></script>
     <script type="module" src="../js/admin-chat.js"></script>

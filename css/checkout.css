@@ -23,13 +23,27 @@
     gap: 14px;
 }
 
-/* Buyer Contact Card (Clean neutral top accent, no envelope stripes) */
+/* Buyer Contact Card with animated blue top border */
 .shopee-address-card {
     background: #FFFFFF;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--ink);
-    padding: 18px 20px;
+    padding: 20px 20px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+}
+
+.shopee-address-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: var(--accent-gradient-bar);
+    background-size: 200% 100%;
+    animation: oceanStrip 5s linear infinite;
 }
 
 .checkout-section {
@@ -37,12 +51,13 @@
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
     padding: 18px 20px;
+    box-shadow: var(--shadow-xs);
 }
 
 .checkout-section h3 {
     font-size: 0.86rem;
     font-weight: 700;
-    color: var(--text);
+    color: var(--primary-dark);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -52,7 +67,7 @@
 }
 .checkout-section h3 .material-symbols-outlined {
     font-size: 18px;
-    color: var(--text-secondary);
+    color: var(--primary);
 }
 
 /* Order Items in Checkout */

@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
             profileEmail.textContent = "Belum masuk ke akun UmaDigi Store";
             profileRole.textContent = "TAMU";
             profileJoined.textContent = "Klik Masuk / Daftar";
-            profileAvatar.src = "https://ui-avatars.com/api/?name=U&background=F3F3EF&color=141413&bold=true";
+            profileAvatar.src = "https://ui-avatars.com/api/?name=U&background=EEF5FC&color=1458A6&bold=true";
             if (btnLogout) {
                 btnLogout.innerHTML = '<span class="material-symbols-outlined">login</span> Masuk / Daftar Akun';
             }
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (data.photoURL) {
                     profileAvatar.src = data.photoURL;
                 } else {
-                    profileAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'U')}&background=F3F3EF&color=141413&bold=true`;
+                    profileAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'U')}&background=EEF5FC&color=1458A6&bold=true`;
                 }
             }
         } catch (error) {

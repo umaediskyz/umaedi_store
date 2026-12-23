@@ -2,33 +2,36 @@
    UmaDigi Store — Profile ("Akun Saya") Styles
    ===================================================== */
 
-/* Clean Profile Card (No screaming blue gradient banner) */
+/* Animated Ocean-Blue Profile Hero Card */
 .shopee-profile-hero {
-    background: #FFFFFF;
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: var(--accent-gradient);
+    background-size: 220% 220%;
+    animation: oceanFlow 11s ease-in-out infinite;
+    color: #FFFFFF;
+    border: none;
     border-radius: var(--radius-md);
-    padding: 20px;
+    padding: 22px 22px;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 16px;
+    box-shadow: var(--shadow-md);
 }
 
 .avatar-container {
     position: relative;
-    width: 66px;
-    height: 66px;
+    width: 68px;
+    height: 68px;
     flex-shrink: 0;
 }
 
 .profile-avatar {
-    width: 66px;
-    height: 66px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--border);
-    background: var(--surface-muted);
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+    background: #FFFFFF;
 }
 
 .avatar-edit-btn {
@@ -47,22 +50,15 @@
     cursor: pointer;
     transition: var(--transition);
 }
-.avatar-edit-btn:hover {
-    background: var(--ink-hover);
-}
-.avatar-edit-btn .material-symbols-outlined {
-    font-size: 13px;
-}
+.avatar-edit-btn:hover { background: var(--primary-dark); }
+.avatar-edit-btn .material-symbols-outlined { font-size: 13px; }
 
-.profile-info {
-    flex: 1;
-    min-width: 0;
-}
+.profile-info { flex: 1; min-width: 0; }
 
 .profile-name {
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    color: var(--text);
+    color: #FFFFFF;
     letter-spacing: -0.02em;
     white-space: nowrap;
     overflow: hidden;
@@ -71,7 +67,7 @@
 
 .profile-email {
     font-size: 0.8rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.82);
     margin-bottom: 8px;
     white-space: nowrap;
     overflow: hidden;
@@ -85,36 +81,41 @@
 }
 
 .profile-pill {
-    background: var(--surface-muted);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     font-size: 0.68rem;
     font-weight: 600;
     padding: 3px 9px;
     border-radius: var(--radius-xs);
     letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
 }
 .profile-pill.admin-badge {
-    background: var(--ink);
-    color: #FFFFFF;
-    border-color: var(--ink);
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    border-color: #FFFFFF;
 }
 
 /* Seller Centre Shortcut Card */
 .admin-shortcut-card {
     display: none;
-    background: var(--ink);
+    background: var(--accent-gradient-dark);
+    background-size: 200% 200%;
+    animation: oceanFlow 12s ease-in-out infinite;
     color: #FFFFFF;
-    padding: 14px 18px;
+    padding: 15px 18px;
     border-radius: var(--radius-md);
     margin-bottom: 14px;
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
 .admin-shortcut-card:hover {
-    background: var(--ink-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
 }
 
 /* "Pesanan Saya" Status Bar */
@@ -175,18 +176,19 @@
     transition: var(--transition);
 }
 .order-status-shortcut:hover {
-    background: var(--surface-muted);
-    color: var(--text);
+    background: var(--primary-light);
+    color: var(--primary);
 }
 .order-status-shortcut .material-symbols-outlined {
     font-size: 24px;
-    color: var(--text);
+    color: var(--primary);
 }
 .shortcut-badge {
     position: absolute;
     top: 2px;
     right: calc(50% - 22px);
-    background: var(--ink);
+    background: var(--accent-gradient);
+    background-size: 200% 200%;
     color: #FFFFFF;
     font-size: 0.62rem;
     font-weight: 700;
@@ -208,6 +210,7 @@
     border: 1px solid var(--border);
     overflow: hidden;
     margin-bottom: 16px;
+    box-shadow: var(--shadow-xs);
 }
 
 .menu-item {
@@ -226,7 +229,7 @@
     text-align: left;
 }
 .menu-item:last-child { border-bottom: none; }
-.menu-item:hover { background: var(--surface-hover); }
+.menu-item:hover { background: var(--primary-light); }
 
 .menu-icon {
     width: 34px;
@@ -235,8 +238,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--surface-muted);
-    color: var(--text);
+    background: var(--accent-gradient-soft);
+    border: 1px solid var(--primary-border);
+    color: var(--primary);
     flex-shrink: 0;
 }
 .menu-icon .material-symbols-outlined { font-size: 18px; }

@@ -14,42 +14,162 @@
 </head>
 <body class="chat-page">
     <header class="top-header">
-        <div class="header-left">
-            <button class="btn-icon" onclick="history.back()" aria-label="Kembali">
+        <div class="header-left" style="min-width:0;">
+            <button type="button" class="btn-icon" onclick="history.back()" aria-label="Kembali">
                 <span class="material-symbols-outlined">arrow_back</span>
             </button>
-            <img src="../assets/img/logo.png" alt="UmaDigi" class="brand-logo-img">
+            <img src="../assets/img/logo.png" alt="UmaDigi" class="chat-header-avatar">
             <div class="chat-header-info">
                 <h1 class="header-title">UmaDigi Official Store</h1>
                 <span class="online-status"><span class="status-dot"></span> Online &middot; Respon cepat</span>
             </div>
         </div>
         <div class="header-right">
-            <a href="orders.html" class="btn-icon" title="Pesanan Saya">
+            <button type="button" class="btn-icon" id="btn-toggle-search" aria-label="Cari pesan" title="Cari pesan">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <a href="orders.html" class="btn-icon" aria-label="Pesanan Saya" title="Pesanan Saya">
                 <span class="material-symbols-outlined">receipt_long</span>
             </a>
+            <button type="button" class="btn-icon" id="btn-open-chat-info" aria-label="Info layanan" title="Info layanan">
+                <span class="material-symbols-outlined">info</span>
+            </button>
         </div>
     </header>
 
-    <main class="chat-container">
-        <div id="chat-box" class="messages-area">
-            <div class="greeting-message">Halo, selamat datang di UmaDigi Official Store. Ada yang bisa kami bantu?</div>
+    <!-- Search Messages Bar -->
+    <div class="chat-search-bar" id="chat-search-bar">
+        <span class="material-symbols-outlined" style="color:var(--primary); font-size:19px;">search</span>
+        <input type="text" id="chat-search-input" placeholder="Cari kata di dalam percakapan..." autocomplete="off">
+        <span class="chat-search-count" id="chat-search-count"></span>
+        <button type="button" class="btn-icon" id="btn-close-search" style="width:30px;height:30px;" aria-label="Tutup pencarian">
+            <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+        </button>
+    </div>
+
+    <main class="chat-shell">
+        <div class="chat-messages-wrap">
+            <div id="chat-box" class="messages-area">
+                <div class="chat-welcome-card">
+                    <img src="../assets/img/logo.png" alt="UmaDigi Store">
+                    <h3>Layanan Pelanggan UmaDigi Store</h3>
+                    <p>Tanyakan ketersediaan produk, varian, cara pembayaran, atau bantu cek status pesanan Anda. Tim admin siap membantu setiap hari.</p>
+                </div>
+            </div>
+            <button type="button" class="chat-scroll-bottom" id="btn-scroll-bottom" aria-label="Ke pesan terbaru">
+                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+            </button>
+        </div>
+
+        <!-- Quick Message Chips -->
+        <div class="chat-quick-bar" id="chat-quick-bar">
+            <button type="button" class="quick-msg-chip" data-msg="Halo Admin, apakah produk ini ready?">Cek ketersediaan</button>
+            <button type="button" class="quick-msg-chip" data-msg="Halo Admin, mohon bantu cek status pesanan saya.">Cek status pesanan</button>
+            <button type="button" class="quick-msg-chip" data-msg="Bagaimana cara pembayaran dan konfirmasinya?">Cara pembayaran</button>
+            <button type="button" class="quick-msg-chip" data-msg="Berapa lama estimasi proses pengiriman produk digitalnya?">Estimasi proses</button>
+            <button type="button" class="quick-msg-chip" data-msg="Halo Admin, saya butuh bantuan terkait produk yang saya beli.">Butuh bantuan</button>
+        </div>
+
+        <!-- Reply / Attachment Preview Strip -->
+        <div class="chat-preview-bar" id="chat-preview-bar">
+            <div class="chat-preview-content" id="chat-preview-content"></div>
+            <button type="button" class="btn-icon" id="btn-clear-preview" style="width:28px;height:28px;" aria-label="Batal">
+                <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+            </button>
+        </div>
+
+        <!-- Attachment Menu Popover -->
+        <div class="attach-menu" id="attach-menu">
+            <button type="button" class="attach-menu-item" id="btn-attach-image">
+                <span class="material-symbols-outlined">image</span>
+                <span>Kirim Foto / Screenshot</span>
+            </button>
+            <button type="button" class="attach-menu-item" id="btn-attach-product">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Tanyakan Produk</span>
+            </button>
+            <button type="button" class="attach-menu-item" id="btn-attach-order">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span>Lampirkan Pesanan</span>
+            </button>
+        </div>
+        <input type="file" id="chat-image-file" accept="image/*" style="display:none;">
+
+        <!-- Composer -->
+        <div class="chat-input-area">
+            <form id="chat-form">
+                <button type="button" class="chat-attach-btn" id="btn-toggle-attach" aria-label="Lampiran" title="Lampirkan foto, produk, atau pesanan">
+                    <span class="material-symbols-outlined">add</span>
+                </button>
+                <div class="chat-textarea-wrap">
+                    <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pesan untuk Admin..."></textarea>
+                    <span class="chat-char-count" id="chat-char-count">0/2000</span>
+                </div>
+                <button type="submit" class="btn-send" id="btn-send-chat" aria-label="Kirim pesan">
+                    <span class="material-symbols-outlined">send</span>
+                </button>
+            </form>
         </div>
     </main>
 
-    <div class="chat-quick-bar" id="chat-quick-bar">
-        <button type="button" class="quick-msg-chip" data-msg="Halo Admin, apakah produk ini ready?">Apakah produk ready?</button>
-        <button type="button" class="quick-msg-chip" data-msg="Halo Admin, mohon bantu cek status pesanan saya.">Cek pesanan saya</button>
-        <button type="button" class="quick-msg-chip" data-msg="Berapa lama estimasi proses pengiriman produk digitalnya?">Estimasi proses</button>
+    <!-- Modal Picker: Produk -->
+    <div id="modal-pick-product" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--divider); margin-bottom:12px;">
+                <h3 style="font-size:0.96rem; font-weight:700;">Pilih Produk untuk Ditanyakan</h3>
+                <button type="button" class="btn-icon" data-close-modal="modal-pick-product" aria-label="Tutup">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+                <input type="text" id="picker-product-search" class="form-control" placeholder="Cari nama produk...">
+            </div>
+            <div class="picker-list" id="picker-product-list"></div>
+        </div>
     </div>
 
-    <div class="chat-input-area">
-        <form id="chat-form">
-            <input type="text" id="chat-input" placeholder="Tulis pesan untuk Admin..." autocomplete="off">
-            <button type="submit" class="btn-send" aria-label="Kirim">
-                <span class="material-symbols-outlined">send</span>
-            </button>
-        </form>
+    <!-- Modal Picker: Pesanan -->
+    <div id="modal-pick-order" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--divider); margin-bottom:12px;">
+                <h3 style="font-size:0.96rem; font-weight:700;">Lampirkan Pesanan Saya</h3>
+                <button type="button" class="btn-icon" data-close-modal="modal-pick-order" aria-label="Tutup">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="picker-list" id="picker-order-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal Info Layanan -->
+    <div id="modal-chat-info" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--divider); margin-bottom:14px;">
+                <h3 style="font-size:0.96rem; font-weight:700;">Informasi Layanan Chat</h3>
+                <button type="button" class="btn-icon" data-close-modal="modal-chat-info" aria-label="Tutup">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px; font-size:0.84rem; color:var(--text-secondary);">
+                <div style="background:var(--primary-light); border:1px solid var(--primary-border); border-radius:var(--radius-sm); padding:12px;">
+                    <strong style="color:var(--primary-dark); display:block; margin-bottom:4px;">Jam Operasional Admin</strong>
+                    Setiap hari, 08:00 &ndash; 22:00 WIB. Pesan di luar jam operasional tetap tersimpan dan akan dibalas secepatnya.
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <strong style="color:var(--text);">Tips agar cepat ditangani:</strong>
+                    <span>&bull; Gunakan tombol <strong>+</strong> untuk melampirkan produk, nomor pesanan, atau tangkapan layar bukti transfer.</span>
+                    <span>&bull; Tekan <strong>Enter</strong> untuk mengirim, <strong>Shift + Enter</strong> untuk baris baru.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Preview -->
+    <div class="lightbox-overlay" id="chat-lightbox">
+        <button type="button" class="lightbox-close" id="btn-close-lightbox" aria-label="Tutup gambar">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <img id="lightbox-img" src="" alt="Lampiran gambar">
     </div>
 
     <script type="module" src="../js/app.js"></script>
