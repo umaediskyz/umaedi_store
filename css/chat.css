@@ -3,15 +3,49 @@
    Rich cards, quotes, attachments, search, typing state
    ===================================================== */
 
-.chat-page {
+html:has(body.chat-page) {
+    height: 100%;
+    overflow: hidden;
+}
+
+.chat-page,
+body.chat-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0 !important;
     display: flex;
     flex-direction: column;
-    height: 100dvh;
     overflow: hidden;
     background: var(--bg);
 }
 
 /* Header details */
+.chat-page .header-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-page .header-right {
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+    .chat-page .top-header {
+        gap: 6px;
+        padding: 0 8px;
+    }
+    .chat-page .top-header .btn-icon {
+        width: 34px;
+        height: 34px;
+    }
+    .chat-page .header-title {
+        font-size: 0.9rem;
+    }
+}
+
 .chat-header-avatar {
     width: 36px;
     height: 36px;
@@ -27,6 +61,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    flex: 1;
 }
 
 .online-status {
@@ -85,6 +120,7 @@
 /* Main Framed Shell */
 .chat-shell {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     max-width: 860px;
@@ -119,6 +155,7 @@
 
 .chat-messages-wrap {
     flex: 1;
+    min-height: 0;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -131,7 +168,9 @@
 
 .messages-area {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -160,13 +199,24 @@
     width: 100%;
     background: #FFFFFF;
     border: 1px solid var(--primary-border);
-    border-top: 3px solid transparent;
-    border-image: var(--accent-gradient-bar) 1;
     border-radius: var(--radius-md);
-    padding: 16px 18px;
+    padding: 20px 18px 16px;
     margin: 8px auto 12px;
     text-align: center;
     box-shadow: var(--shadow-xs);
+    position: relative;
+    overflow: hidden;
+}
+.chat-welcome-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: var(--accent-gradient-bar);
+    background-size: 200% 100%;
+    animation: oceanStrip 5s linear infinite;
 }
 .chat-welcome-card img {
     width: 40px;
